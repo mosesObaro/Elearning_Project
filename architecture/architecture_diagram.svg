@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1200" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1420" height="1200" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="710" y="42" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">E-Learning Early-Warning System — Architecture</text>
+  <text x="710" y="66" text-anchor="middle" font-size="14" fill="#64748b">High-level system architecture — MSc machine learning project</text>
+
+  <!-- ============ DATA LAYER ============ -->
+  <rect x="50" y="95" width="1320" height="150" rx="16" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="72" y="119" font-size="12.5" font-weight="700" fill="#64748b" letter-spacing="0.5">DATA LAYER</text>
+
+  <g>
+    <rect x="110" y="140" width="570" height="75" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="110" y="140" width="6" height="75" fill="#64748b"/>
+    <text x="134" y="169" font-size="16" font-weight="700" fill="#0f172a">Historical Student Data</text>
+    <text x="134" y="191" font-size="13" fill="#334155">Past course cohorts, used to train the model</text>
+  </g>
+  <g>
+    <rect x="750" y="140" width="570" height="75" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="750" y="140" width="6" height="75" fill="#64748b"/>
+    <text x="774" y="169" font-size="16" font-weight="700" fill="#0f172a">New / In-Progress Student Data</text>
+    <text x="774" y="191" font-size="13" fill="#334155">Current cohort, scored early in the course</text>
+  </g>
+  <text x="710" y="230" text-anchor="middle" font-size="12.5" font-style="italic" fill="#64748b">VLE engagement logs · assessment records · demographics · enrollment data</text>
+
+  <!-- Arrows down into ML lifecycle -->
+  <line x1="395" y1="215" x2="395" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1035" y1="215" x2="1035" y2="298" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="710" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b" letter-spacing="0.5">MACHINE LEARNING LIFECYCLE</text>
+
+  <!-- ============ TRAINING COLUMN ============ -->
+  <rect x="90" y="270" width="620" height="645" rx="16" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="112" y="293" font-size="12.5" font-weight="700" fill="#64748b" letter-spacing="0.5">ML DEVELOPMENT — TRAINING</text>
+
+  <g>
+    <rect x="110" y="305" width="570" height="75" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="110" y="305" width="6" height="75" fill="#4f46e5"/>
+    <text x="134" y="334" font-size="16" font-weight="700" fill="#0f172a">Data Preparation</text>
+    <text x="134" y="356" font-size="13" fill="#334155">Cleaning and merging student records</text>
+  </g>
+  <line x1="395" y1="380" x2="395" y2="396" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="398" width="570" height="85" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="110" y="398" width="6" height="85" fill="#4f46e5"/>
+    <text x="134" y="427" font-size="16" font-weight="700" fill="#0f172a">Feature Engineering</text>
+    <text x="134" y="449" font-size="13" fill="#334155">Engagement, assessment &amp; demographic features,</text>
+    <text x="134" y="467" font-size="13" fill="#334155">computed within an early-warning time window</text>
+  </g>
+  <line x1="395" y1="483" x2="395" y2="499" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="501" width="570" height="85" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="110" y="501" width="6" height="85" fill="#4f46e5"/>
+    <text x="134" y="530" font-size="16" font-weight="700" fill="#0f172a">Model Training</text>
+    <text x="134" y="552" font-size="13" fill="#334155">Candidate algorithms compared</text>
+    <text x="134" y="570" font-size="12" fill="#6366f1">(e.g. LightGBM, Random Forest)</text>
+  </g>
+  <line x1="395" y1="586" x2="395" y2="602" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="604" width="570" height="85" rx="10" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="110" y="604" width="6" height="85" fill="#4f46e5"/>
+    <text x="134" y="633" font-size="16" font-weight="700" fill="#0f172a">Model Selection &amp; Validation</text>
+    <text x="134" y="655" font-size="13" fill="#334155">Cross-validated and tested on a held-out,</text>
+    <text x="134" y="673" font-size="13" fill="#334155">future student cohort</text>
+  </g>
+  <line x1="395" y1="689" x2="395" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="707" width="570" height="80" rx="10" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+    <rect x="110" y="707" width="6" height="80" fill="#7c3aed"/>
+    <text x="134" y="734" font-size="16" font-weight="700" fill="#0f172a">Explainability &amp; Fairness Audit</text>
+    <text x="134" y="756" font-size="13" fill="#334155">SHAP-based explanations; checked for bias</text>
+    <text x="134" y="774" font-size="13" fill="#334155">across student demographic groups</text>
+  </g>
+  <line x1="395" y1="787" x2="395" y2="803" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="805" width="570" height="90" rx="10" fill="#e0e7ff" stroke="#4338ca" stroke-width="3"/>
+    <rect x="590" y="817" width="72" height="22" rx="11" fill="#4338ca"/>
+    <text x="626" y="832" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" letter-spacing="0.4">OUTPUT</text>
+    <text x="134" y="843" font-size="17" font-weight="700" fill="#0f172a">Trained Prediction Model(s)</text>
+    <text x="134" y="866" font-size="13" fill="#334155">At-risk classifier + course-outcome classifier</text>
+  </g>
+
+  <!-- ============ INFERENCE COLUMN ============ -->
+  <rect x="730" y="270" width="610" height="371" rx="16" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="752" y="293" font-size="12.5" font-weight="700" fill="#64748b" letter-spacing="0.5">INFERENCE — BATCH / OFFLINE</text>
+
+  <g>
+    <rect x="750" y="305" width="570" height="85" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <rect x="750" y="305" width="6" height="85" fill="#0d9488"/>
+    <text x="774" y="334" font-size="16" font-weight="700" fill="#0f172a">Feature Engineering</text>
+    <text x="774" y="356" font-size="13" fill="#334155">Same feature logic as training,</text>
+    <text x="774" y="374" font-size="13" fill="#334155">applied to new student data</text>
+  </g>
+  <line x1="1035" y1="390" x2="1035" y2="406" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="750" y="408" width="570" height="105" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+    <text x="774" y="429" font-size="11.5" font-style="italic" fill="#0f766e">receives trained model(s) →</text>
+    <text x="774" y="454" font-size="18" font-weight="700" fill="#0f172a">Batch Scoring Engine</text>
+    <text x="774" y="477" font-size="13" fill="#334155">Applies the trained model(s) offline —</text>
+    <text x="774" y="495" font-size="13" fill="#334155">on a periodic, scheduled basis (not real-time)</text>
+  </g>
+  <line x1="1035" y1="513" x2="1035" y2="529" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="750" y="531" width="570" height="90" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <rect x="750" y="531" width="6" height="90" fill="#0d9488"/>
+    <text x="774" y="560" font-size="16" font-weight="700" fill="#0f172a">Prediction Results</text>
+    <text x="774" y="582" font-size="13" fill="#334155">Risk scores, risk tiers and</text>
+    <text x="774" y="600" font-size="13" fill="#334155">per-student explanations</text>
+  </g>
+
+  <!-- Elbow connector: Trained model -> Batch Scoring Engine -->
+  <polyline points="680,850 720,850 720,460 750,460" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Elbow connector: Prediction Results -> Advisor Dashboard -->
+  <polyline points="1035,621 1035,975 710,975 710,998" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ============ DECISION SUPPORT LAYER ============ -->
+  <rect x="50" y="960" width="1320" height="170" rx="16" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="72" y="983" font-size="12.5" font-weight="700" fill="#64748b" letter-spacing="0.5">DECISION SUPPORT / PRESENTATION LAYER</text>
+
+  <g>
+    <rect x="410" y="1000" width="600" height="110" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+    <rect x="410" y="1000" width="6" height="110" fill="#d97706"/>
+    <text x="710" y="1032" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">Advisor Dashboard</text>
+    <text x="710" y="1058" text-anchor="middle" font-size="13" fill="#334155">Risk overview across the cohort and individual student explanations,</text>
+    <text x="710" y="1077" text-anchor="middle" font-size="13" fill="#334155">to support advisor outreach and intervention decisions</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="710" y="1155" text-anchor="middle" font-size="12.5" fill="#64748b">Data source: Open University Learning Analytics Dataset (OULAD)</text>
+</svg>
