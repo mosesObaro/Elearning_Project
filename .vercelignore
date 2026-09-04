@@ -1,0 +1,12 @@
+requirements.txt
+pyproject.toml
+Pipfile
+Pipfile.lock
+src/
+scripts/
+tests/
+models/
+data/
+OULAD/
+*.py
+dashboard/*.py
