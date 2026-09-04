@@ -4,69 +4,99 @@
     "module": "BBB",
     "risk_tier": "high",
     "risk_score": 0.989,
-    "final_result": "Withdrawn"
+    "final_result": "Withdrawn",
+    "final_result_4class": "Withdrawn",
+    "final_result_3class": "Withdrawn",
+    "final_result_2class": "At-Risk (Fail + Withdrawn)"
   },
   {
     "student_id": 555035,
     "module": "BBB",
     "risk_tier": "high",
     "risk_score": 0.844,
-    "final_result": "Withdrawn"
+    "final_result": "Withdrawn",
+    "final_result_4class": "Withdrawn",
+    "final_result_3class": "Withdrawn",
+    "final_result_2class": "At-Risk (Fail + Withdrawn)"
   },
   {
     "student_id": 578427,
     "module": "DDD",
     "risk_tier": "high",
     "risk_score": 0.861,
-    "final_result": "Withdrawn"
+    "final_result": "Withdrawn",
+    "final_result_4class": "Withdrawn",
+    "final_result_3class": "Withdrawn",
+    "final_result_2class": "At-Risk (Fail + Withdrawn)"
   },
   {
     "student_id": 633205,
     "module": "CCC",
     "risk_tier": "high",
     "risk_score": 0.978,
-    "final_result": "Withdrawn"
+    "final_result": "Withdrawn",
+    "final_result_4class": "Withdrawn",
+    "final_result_3class": "Withdrawn",
+    "final_result_2class": "At-Risk (Fail + Withdrawn)"
   },
   {
     "student_id": 1960479,
     "module": "CCC",
     "risk_tier": "med",
     "risk_score": 0.642,
-    "final_result": "Pass"
+    "final_result": "Pass",
+    "final_result_4class": "Pass",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   },
   {
     "student_id": 2574365,
     "module": "BBB",
     "risk_tier": "med",
     "risk_score": 0.555,
-    "final_result": "Distinction"
+    "final_result": "Distinction",
+    "final_result_4class": "Distinction",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   },
   {
     "student_id": 610650,
     "module": "CCC",
     "risk_tier": "med",
     "risk_score": 0.422,
-    "final_result": "Pass"
+    "final_result": "Pass",
+    "final_result_4class": "Pass",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   },
   {
     "student_id": 524407,
     "module": "FFF",
     "risk_tier": "low",
     "risk_score": 0.353,
-    "final_result": "Pass"
+    "final_result": "Pass",
+    "final_result_4class": "Pass",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   },
   {
     "student_id": 562857,
     "module": "BBB",
     "risk_tier": "low",
     "risk_score": 0.243,
-    "final_result": "Pass"
+    "final_result": "Pass",
+    "final_result_4class": "Pass",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   },
   {
     "student_id": 319884,
     "module": "FFF",
     "risk_tier": "low",
     "risk_score": 0.081,
-    "final_result": "Pass"
+    "final_result": "Pass",
+    "final_result_4class": "Pass",
+    "final_result_3class": "Pass (incl. Distinction)",
+    "final_result_2class": "Safe / Pass"
   }
 ]

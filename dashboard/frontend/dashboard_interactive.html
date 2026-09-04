@@ -504,6 +504,16 @@
                 <p id="current-page-desc">Descriptive Analytics & Cohort Performance Metrics</p>
             </div>
             <div class="header-actions">
+                <div style="display: flex; align-items: center; gap: 0.5rem; background: rgba(30, 41, 59, 0.7); padding: 0.35rem 0.75rem; border-radius: 8px; border: 1px solid var(--border-card);">
+                    <label for="outcome-framing-switch" style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; display: flex; align-items: center; gap: 0.35rem;">
+                        <i class="fa-solid fa-sliders" style="color: var(--accent-cyan);"></i> Framing:
+                    </label>
+                    <select class="filter-select" id="outcome-framing-switch" style="padding: 0.25rem 0.6rem; font-size: 0.825rem; font-weight: 600; border-color: rgba(56, 189, 248, 0.4); color: var(--accent-cyan);">
+                        <option value="3class" selected>3-Class (Pass / Fail / Withdrawn)</option>
+                        <option value="2class">2-Class Binary (Safe vs. At-Risk)</option>
+                        <option value="4class">4-Class Granular (Distinction / Pass / Fail / Withdrawn)</option>
+                    </select>
+                </div>
                 <span class="badge-static"><i class="fa-solid fa-database"></i>&nbsp; Cohort: 2013B-2014J combined</span>
                 <div class="badge-live" id="data-status">
                     <div class="pulse-dot"></div> Loading data&hellip;
@@ -630,7 +640,7 @@
                                     <tr>
                                         <th>Student ID</th>
                                         <th>Module</th>
-                                        <th>Actual Outcome</th>
+                                        <th id="th-actual">Actual Outcome</th>
                                         <th id="th-predicted">Predicted Outcome</th>
                                         <th id="th-score">Withdrawal Risk</th>
                                         <th>Engagement Level</th>
@@ -826,48 +836,98 @@
         // ---------------- Course Overview ----------------
         let cohortData = null;
         function renderCohort(d) {
-            document.getElementById('kpi-total').innerText = d.total_enrolled.toLocaleString();
+            if (d) cohortData = d;
+            if (!cohortData) return;
+            const data = cohortData;
+            document.getElementById('kpi-total').innerText = data.total_enrolled.toLocaleString();
             document.getElementById('kpi-total-sub').innerText = '4 presentations, 2013B–2014J';
-            document.getElementById('kpi-pass').innerText = d.pass_rate + '%';
-            document.getElementById('kpi-pass-sub').innerText = 'of ' + d.total_enrolled.toLocaleString() + ' students';
-            document.getElementById('kpi-withdrawal').innerText = d.withdrawal_rate + '%';
+            document.getElementById('kpi-pass').innerText = data.pass_rate + '%';
+            document.getElementById('kpi-pass-sub').innerText = 'of ' + data.total_enrolled.toLocaleString() + ' students';
+            document.getElementById('kpi-withdrawal').innerText = data.withdrawal_rate + '%';
             document.getElementById('kpi-withdrawal-sub').innerText = 'Primary early-warning flag';
-            document.getElementById('kpi-score').innerText = d.avg_assessment_score + ' / 100';
+            document.getElementById('kpi-score').innerText = data.avg_assessment_score + ' / 100';
 
-            const outcomeColors = { Pass: chartColors.green, Withdrawn: chartColors.amber,
-                                     Fail: chartColors.red, Distinction: chartColors.purple };
+            const framing = document.getElementById('outcome-framing-switch')?.value || '3class';
+            const outcomeSet = (data.outcomes_framing && data.outcomes_framing[framing]) || data.outcomes;
+
+            const outcomeColorMap = {
+                'Pass (incl. Distinction)': chartColors.green,
+                'Safe / Pass': chartColors.green,
+                'Pass': chartColors.green,
+                'Distinction': chartColors.purple,
+                'Withdrawn': chartColors.amber,
+                'Fail': chartColors.red,
+                'At-Risk (Fail + Withdrawn)': chartColors.red
+            };
+
             upsertChart('chartOutcome', {
                 type: 'doughnut',
                 data: {
-                    labels: d.outcomes.labels.map((l, i) => `${l} (${d.outcomes.percentages[i]}%)`),
-                    datasets: [{ data: d.outcomes.percentages,
-                                 backgroundColor: d.outcomes.labels.map(l => outcomeColors[l] || chartColors.grey),
-                                 borderWidth: 0 }]
+                    labels: outcomeSet.labels.map((l, i) => `${l} (${outcomeSet.percentages[i]}%)`),
+                    datasets: [{
+                        data: outcomeSet.percentages,
+                        backgroundColor: outcomeSet.labels.map(l => outcomeColorMap[l] || chartColors.grey),
+                        borderWidth: 0
+                    }]
                 },
-                options: { responsive: true, maintainAspectRatio: false,
-                           plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } }
+                }
             });
 
-            renderDemographics(d.demographics);
+            renderDemographics(data.demographics);
         }
 
         let demographicsData = null;
         function renderDemographics(demographics) {
             if (demographics) demographicsData = demographics;
+            if (!demographicsData) return;
             const dim = document.getElementById('demographic-switch').value;
+            const framing = document.getElementById('outcome-framing-switch')?.value || '3class';
             const demo = demographicsData[dim];
+            if (!demo) return;
+
+            let datasets = [];
+            if (framing === '2class' && demo.class2) {
+                datasets = [
+                    { label: 'Safe / Pass', data: demo.class2['Safe / Pass'], backgroundColor: chartColors.green },
+                    { label: 'At-Risk (Fail + Withdrawn)', data: demo.class2['At-Risk (Fail + Withdrawn)'], backgroundColor: chartColors.red }
+                ];
+            } else if (framing === '4class' && demo.class4) {
+                datasets = [
+                    { label: 'Pass', data: demo.class4['Pass'], backgroundColor: chartColors.green },
+                    { label: 'Distinction', data: demo.class4['Distinction'], backgroundColor: chartColors.purple },
+                    { label: 'Withdrawn', data: demo.class4['Withdrawn'], backgroundColor: chartColors.amber },
+                    { label: 'Fail', data: demo.class4['Fail'], backgroundColor: chartColors.red }
+                ];
+            } else {
+                // 3-class default
+                const c3 = demo.class3 || {
+                    'Pass (incl. Distinction)': demo.pass,
+                    'Withdrawn': demo.withdrawal,
+                    'Fail': demo.fail
+                };
+                datasets = [
+                    { label: 'Pass (incl. Distinction)', data: c3['Pass (incl. Distinction)'], backgroundColor: chartColors.green },
+                    { label: 'Withdrawn', data: c3['Withdrawn'], backgroundColor: chartColors.amber },
+                    { label: 'Fail', data: c3['Fail'], backgroundColor: chartColors.red }
+                ];
+            }
+
             upsertChart('chartDemographics', {
                 type: 'bar',
                 data: {
                     labels: demo.bands,
-                    datasets: [
-                        { label: 'Pass (incl. Distinction)', data: demo.pass, backgroundColor: chartColors.green },
-                        { label: 'Withdrawal', data: demo.withdrawal, backgroundColor: chartColors.amber },
-                        { label: 'Fail', data: demo.fail, backgroundColor: chartColors.red }
-                    ]
+                    datasets: datasets
                 },
-                options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
-                           plugins: { legend: { labels: { color: '#94a3b8' } } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: axisOpts,
+                    plugins: { legend: { labels: { color: '#94a3b8' } } }
+                }
             });
         }
 
@@ -911,8 +971,10 @@
         let predictionsData = null;
         function renderPredictions() {
             const d = predictionsData;
+            if (!d) return;
             const model = document.getElementById('model-switch').value;
             const tierFilter = document.getElementById('risk-tier-filter').value;
+            const framing = document.getElementById('outcome-framing-switch')?.value || '3class';
 
             // Both models are shown as binary at-risk classifiers: LightGBM natively,
             // Random Forest by collapsing its 4-class probabilities onto Fail+Withdrawn.
@@ -920,7 +982,10 @@
             const tierField = model === 'binary' ? 'risk_tier' : 'rf_risk_tier';
             const spread = model === 'binary' ? d.risk_spread : d.rf_risk_spread;
 
-            document.getElementById('th-predicted').innerText = 'Predicted Outcome';
+            const framingLabel = framing === '2class' ? 'Binary' : framing === '4class' ? '4-Class' : '3-Class';
+            const thActual = document.getElementById('th-actual');
+            if (thActual) thActual.innerText = `Actual Outcome (${framingLabel})`;
+            document.getElementById('th-predicted').innerText = `Predicted Outcome (${framingLabel})`;
             document.getElementById('th-score').innerText = 'Withdrawal Risk';
 
             let rows = d.students;
@@ -929,12 +994,13 @@
             const tbody = document.getElementById('tbody-predictions');
             tbody.innerHTML = rows.map(r => {
                 const tier = r[tierField];
-                const predicted = tier === 'low' ? 'Likely Pass' : (r.final_result === 'Fail' ? 'Fail' : 'Withdrawal');
+                const actual = r[`final_result_${framing}`] || r.final_result;
+                const predicted = r[`predicted_${framing}`] || r.mc_predicted || (tier === 'low' ? 'Likely Pass' : (r.final_result === 'Fail' ? 'Fail' : 'Withdrawal'));
                 const score = (r[scoreField] * 100).toFixed(1) + '%';
                 return `<tr>
                     <td><strong>${r.student_id}</strong></td>
                     <td>${r.module}</td>
-                    <td>${r.final_result}</td>
+                    <td>${actual}</td>
                     <td>${predicted}</td>
                     <td><strong>${score}</strong></td>
                     <td>${r.engagement_level} (${r.avg_weekly_clicks} clicks/wk)</td>
@@ -984,11 +1050,19 @@
         let loadedProfiles = {};
         function populateStudentPicker() {
             const sel = document.getElementById('student-picker');
-            sel.innerHTML = studentIndex.map(s =>
-                `<option value="${s.student_id}">Student ${s.student_id} — ${s.module} — ${s.risk_tier.toUpperCase()} risk — actual: ${s.final_result}</option>`
-            ).join('');
-            currentStudentId = studentIndex.length ? studentIndex[0].student_id : null;
-            sel.addEventListener('change', () => { currentStudentId = sel.value; loadStudentProfile(sel.value); });
+            const framing = document.getElementById('outcome-framing-switch')?.value || '3class';
+            const previousVal = sel.value;
+            sel.innerHTML = studentIndex.map(s => {
+                const actual = s[`final_result_${framing}`] || s.final_result;
+                return `<option value="${s.student_id}">Student ${s.student_id} — ${s.module} — ${s.risk_tier.toUpperCase()} risk — actual: ${actual}</option>`;
+            }).join('');
+            if (previousVal && studentIndex.some(s => s.student_id == previousVal)) {
+                sel.value = previousVal;
+            }
+            if (!currentStudentId && studentIndex.length) {
+                currentStudentId = studentIndex[0].student_id;
+            }
+            sel.onchange = () => { currentStudentId = sel.value; loadStudentProfile(sel.value); };
         }
 
         async function loadStudentProfile(studentId) {
@@ -996,9 +1070,13 @@
             const p = loadedProfiles[studentId] ||
                 (loadedProfiles[studentId] = await fetchJSON(`students/${studentId}.json`));
 
+            const framing = document.getElementById('outcome-framing-switch')?.value || '3class';
+            const actual = p[`final_result_${framing}`] || p.final_result;
+            const predicted = p[`predicted_${framing}`] || p.mc_predicted;
+
             document.getElementById('profile-name').innerText = `Student ID: ${p.student_id}`;
             document.getElementById('profile-meta').innerText =
-                `Module: ${p.module} (${p.presentation}) | Age: ${p.age_band} | Education: ${p.highest_education} | Gender: ${p.gender} | Actual outcome: ${p.final_result}`;
+                `Module: ${p.module} (${p.presentation}) | Age: ${p.age_band} | Education: ${p.highest_education} | Gender: ${p.gender} | Actual: ${actual} | Predicted: ${predicted}`;
 
             const badge = document.getElementById('profile-risk-badge');
             badge.className = `risk-badge ${riskTierClass(p.risk_tier)}`;
@@ -1052,6 +1130,14 @@
         }
 
         // ---------------- Bootstrapping ----------------
+        function onFramingChanged() {
+            const activePage = document.querySelector('.page-view.active');
+            if (activePage && pageRenderers[activePage.id]) {
+                pageRenderers[activePage.id]();
+            }
+            populateStudentPicker();
+        }
+
         async function loadAll() {
             try {
                 const [cohort, engagement, predictions, featureImportance, index] = await Promise.all([
@@ -1071,6 +1157,7 @@
                 renderCohort(cohortData);   // page1 is active by default; other pages
                 populateStudentPicker();    // render lazily on first switchPage() visit
 
+                document.getElementById('outcome-framing-switch').addEventListener('change', onFramingChanged);
                 document.getElementById('model-switch').addEventListener('change', renderPredictions);
                 document.getElementById('risk-tier-filter').addEventListener('change', renderPredictions);
                 document.getElementById('feature-model-switch').addEventListener('change', renderFeatureImportance);

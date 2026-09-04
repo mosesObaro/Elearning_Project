@@ -180,11 +180,35 @@ def score_all(df: pd.DataFrame, binary: dict, multiclass: dict) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 def build_cohort(day30: pd.DataFrame, scored: pd.DataFrame) -> dict:
     n = len(day30)
-    outcome_counts = day30["final_result"].value_counts()
-    outcome_pct = (outcome_counts / n * 100).round(1)
+    
+    # 4-class counts (Pass, Withdrawn, Fail, Distinction)
+    c4_labels = ["Pass", "Withdrawn", "Fail", "Distinction"]
+    c4_counts = [int(day30["final_result"].value_counts().get(c, 0)) for c in c4_labels]
+    c4_pct = [round(v / n * 100, 1) for v in c4_counts]
 
-    pass_rate = (outcome_counts.get("Pass", 0) + outcome_counts.get("Distinction", 0)) / n * 100
-    withdrawal_rate = outcome_counts.get("Withdrawn", 0) / n * 100
+    # 3-class counts (Distinction merged into Pass)
+    res_3c = day30["final_result"].replace({"Distinction": "Pass"})
+    c3_labels = ["Pass (incl. Distinction)", "Withdrawn", "Fail"]
+    c3_counts = [int(res_3c.value_counts().get("Pass", 0)),
+                 int(res_3c.value_counts().get("Withdrawn", 0)),
+                 int(res_3c.value_counts().get("Fail", 0))]
+    c3_pct = [round(v / n * 100, 1) for v in c3_counts]
+
+    # 2-class counts (Safe vs At-Risk)
+    res_2c = day30["final_result"].replace({
+        "Pass": "Safe / Pass",
+        "Distinction": "Safe / Pass",
+        "Withdrawn": "At-Risk",
+        "Fail": "At-Risk"
+    })
+    c2_labels = ["Safe / Pass", "At-Risk (Fail + Withdrawn)"]
+    c2_counts = [int(res_2c.value_counts().get("Safe / Pass", 0)),
+                 int(res_2c.value_counts().get("At-Risk", 0))]
+    c2_pct = [round(v / n * 100, 1) for v in c2_counts]
+
+    pass_rate = (day30["final_result"].value_counts().get("Pass", 0) + 
+                 day30["final_result"].value_counts().get("Distinction", 0)) / n * 100
+    withdrawal_rate = day30["final_result"].value_counts().get("Withdrawn", 0) / n * 100
 
     assess = pd.read_csv(os.path.join(OULAD_DIR, "studentAssessment.csv"), na_values=["?"])
     avg_score = float(assess["score"].mean())
@@ -194,12 +218,35 @@ def build_cohort(day30: pd.DataFrame, scored: pd.DataFrame) -> dict:
                 .size().unstack(fill_value=0))
         return {
             "bands": labels or bands,
-            "pass": [int(demo.loc[b, "Pass"] + demo.loc[b, "Distinction"]) if b in demo.index else 0
+            # Legacy default
+            "pass": [int((demo.loc[b, "Pass"] if "Pass" in demo.columns else 0) + 
+                         (demo.loc[b, "Distinction"] if "Distinction" in demo.columns else 0)) if b in demo.index else 0
                      for b in bands],
-            "withdrawal": [int(demo.loc[b, "Withdrawn"]) if b in demo.index else 0
+            "withdrawal": [int(demo.loc[b, "Withdrawn"]) if (b in demo.index and "Withdrawn" in demo.columns) else 0
                           for b in bands],
-            "fail": [int(demo.loc[b, "Fail"]) if b in demo.index else 0
+            "fail": [int(demo.loc[b, "Fail"]) if (b in demo.index and "Fail" in demo.columns) else 0
                     for b in bands],
+            # 4-class
+            "class4": {
+                "Pass": [int(demo.loc[b, "Pass"]) if (b in demo.index and "Pass" in demo.columns) else 0 for b in bands],
+                "Distinction": [int(demo.loc[b, "Distinction"]) if (b in demo.index and "Distinction" in demo.columns) else 0 for b in bands],
+                "Withdrawn": [int(demo.loc[b, "Withdrawn"]) if (b in demo.index and "Withdrawn" in demo.columns) else 0 for b in bands],
+                "Fail": [int(demo.loc[b, "Fail"]) if (b in demo.index and "Fail" in demo.columns) else 0 for b in bands],
+            },
+            # 3-class
+            "class3": {
+                "Pass (incl. Distinction)": [int((demo.loc[b, "Pass"] if "Pass" in demo.columns else 0) + 
+                                                 (demo.loc[b, "Distinction"] if "Distinction" in demo.columns else 0)) if b in demo.index else 0 for b in bands],
+                "Withdrawn": [int(demo.loc[b, "Withdrawn"]) if (b in demo.index and "Withdrawn" in demo.columns) else 0 for b in bands],
+                "Fail": [int(demo.loc[b, "Fail"]) if (b in demo.index and "Fail" in demo.columns) else 0 for b in bands],
+            },
+            # 2-class
+            "class2": {
+                "Safe / Pass": [int((demo.loc[b, "Pass"] if "Pass" in demo.columns else 0) + 
+                                    (demo.loc[b, "Distinction"] if "Distinction" in demo.columns else 0)) if b in demo.index else 0 for b in bands],
+                "At-Risk (Fail + Withdrawn)": [int((demo.loc[b, "Fail"] if "Fail" in demo.columns else 0) + 
+                                                   (demo.loc[b, "Withdrawn"] if "Withdrawn" in demo.columns else 0)) if b in demo.index else 0 for b in bands],
+            }
         }
 
     demographics = {
@@ -212,10 +259,27 @@ def build_cohort(day30: pd.DataFrame, scored: pd.DataFrame) -> dict:
         "pass_rate": round(pass_rate, 1),
         "withdrawal_rate": round(withdrawal_rate, 1),
         "avg_assessment_score": round(avg_score, 1),
+        "outcomes_framing": {
+            "3class": {
+                "labels": c3_labels,
+                "percentages": c3_pct,
+                "counts": c3_counts
+            },
+            "2class": {
+                "labels": c2_labels,
+                "percentages": c2_pct,
+                "counts": c2_counts
+            },
+            "4class": {
+                "labels": c4_labels,
+                "percentages": c4_pct,
+                "counts": c4_counts
+            },
+        },
         "outcomes": {
-            "labels": list(outcome_pct.index),
-            "percentages": [float(v) for v in outcome_pct.values],
-            "counts": [int(v) for v in outcome_counts.values],
+            "labels": c3_labels,
+            "percentages": c3_pct,
+            "counts": c3_counts,
         },
         "demographics": demographics,
     }
@@ -303,13 +367,29 @@ def build_predictions(scored: pd.DataFrame) -> dict:
     rf_hist, _ = np.histogram(scored["rf_risk_score"] * 100, bins=bins)
 
     mc_counts = scored["mc_predicted"].value_counts()
+    mc_3c = scored["mc_predicted"].replace({"Distinction": "Pass (incl. Distinction)", "Pass": "Pass (incl. Distinction)"}).value_counts()
+    mc_2c = scored["mc_predicted"].replace({"Pass": "Safe / Pass", "Distinction": "Safe / Pass", "Fail": "At-Risk (Fail + Withdrawn)", "Withdrawn": "At-Risk (Fail + Withdrawn)"}).value_counts()
 
     table_records = []
     for r in table.itertuples():
+        actual_4c = str(r.final_result)
+        actual_3c = "Pass (incl. Distinction)" if actual_4c in ("Pass", "Distinction") else actual_4c
+        actual_2c = "Safe / Pass" if actual_4c in ("Pass", "Distinction") else "At-Risk (Fail + Withdrawn)"
+
+        pred_4c = str(r.mc_predicted)
+        pred_3c = "Pass (incl. Distinction)" if pred_4c in ("Pass", "Distinction") else pred_4c
+        pred_2c = "Safe / Pass" if pred_4c in ("Pass", "Distinction") else "At-Risk (Fail + Withdrawn)"
+
         table_records.append({
             "student_id": int(r.id_student),
             "module": r.code_module,
             "final_result": r.final_result,
+            "final_result_4class": actual_4c,
+            "final_result_3class": actual_3c,
+            "final_result_2class": actual_2c,
+            "predicted_4class": pred_4c,
+            "predicted_3class": pred_3c,
+            "predicted_2class": pred_2c,
             "risk_score": round(float(r.risk_score), 3),
             "risk_tier": str(r.risk_tier),
             "rf_risk_score": round(float(r.rf_risk_score), 3),
@@ -338,6 +418,20 @@ def build_predictions(scored: pd.DataFrame) -> dict:
         "mc_distribution": {
             "labels": list(mc_counts.index),
             "counts": [int(v) for v in mc_counts.values],
+        },
+        "mc_distribution_framing": {
+            "4class": {
+                "labels": list(mc_counts.index),
+                "counts": [int(v) for v in mc_counts.values],
+            },
+            "3class": {
+                "labels": list(mc_3c.index),
+                "counts": [int(v) for v in mc_3c.values],
+            },
+            "2class": {
+                "labels": list(mc_2c.index),
+                "counts": [int(v) for v in mc_2c.values],
+            }
         },
         "students": table_records,
     }
@@ -531,6 +625,14 @@ def build_student_profiles(binary: dict, day30: pd.DataFrame, day90: pd.DataFram
         timeline = assessment_timeline_for_student(sid, r.code_module, r.code_presentation,
                                                     assess, meta)
 
+        actual_4c = str(r.final_result)
+        actual_3c = "Pass (incl. Distinction)" if actual_4c in ("Pass", "Distinction") else actual_4c
+        actual_2c = "Safe / Pass" if actual_4c in ("Pass", "Distinction") else "At-Risk (Fail + Withdrawn)"
+
+        pred_4c = str(r.mc_predicted)
+        pred_3c = "Pass (incl. Distinction)" if pred_4c in ("Pass", "Distinction") else pred_4c
+        pred_2c = "Safe / Pass" if pred_4c in ("Pass", "Distinction") else "At-Risk (Fail + Withdrawn)"
+
         profile = {
             "student_id": sid,
             "module": r.code_module,
@@ -541,6 +643,12 @@ def build_student_profiles(binary: dict, day30: pd.DataFrame, day90: pd.DataFram
             "disability": r.disability,
             "num_of_prev_attempts": int(r.num_of_prev_attempts),
             "final_result": r.final_result,
+            "final_result_4class": actual_4c,
+            "final_result_3class": actual_3c,
+            "final_result_2class": actual_2c,
+            "predicted_4class": pred_4c,
+            "predicted_3class": pred_3c,
+            "predicted_2class": pred_2c,
             "risk_score": round(float(r.risk_score), 3),
             "risk_tier": str(r.risk_tier),
             "rf_risk_score": round(float(r.rf_risk_score), 3),
@@ -565,6 +673,9 @@ def build_student_profiles(binary: dict, day30: pd.DataFrame, day90: pd.DataFram
             "student_id": sid, "module": r.code_module,
             "risk_tier": str(r.risk_tier), "risk_score": round(float(r.risk_score), 3),
             "final_result": r.final_result,
+            "final_result_4class": actual_4c,
+            "final_result_3class": actual_3c,
+            "final_result_2class": actual_2c,
         })
 
     with open(os.path.join(STUDENTS_DIR, "index.json"), "w") as f:

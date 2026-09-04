@@ -3,24 +3,74 @@
   "pass_rate": 47.2,
   "withdrawal_rate": 31.2,
   "avg_assessment_score": 75.8,
+  "outcomes_framing": {
+    "3class": {
+      "labels": [
+        "Pass (incl. Distinction)",
+        "Withdrawn",
+        "Fail"
+      ],
+      "percentages": [
+        47.2,
+        31.2,
+        21.6
+      ],
+      "counts": [
+        15385,
+        10156,
+        7052
+      ]
+    },
+    "2class": {
+      "labels": [
+        "Safe / Pass",
+        "At-Risk (Fail + Withdrawn)"
+      ],
+      "percentages": [
+        47.2,
+        52.8
+      ],
+      "counts": [
+        15385,
+        17208
+      ]
+    },
+    "4class": {
+      "labels": [
+        "Pass",
+        "Withdrawn",
+        "Fail",
+        "Distinction"
+      ],
+      "percentages": [
+        37.9,
+        31.2,
+        21.6,
+        9.3
+      ],
+      "counts": [
+        12361,
+        10156,
+        7052,
+        3024
+      ]
+    }
+  },
   "outcomes": {
     "labels": [
-      "Pass",
+      "Pass (incl. Distinction)",
       "Withdrawn",
-      "Fail",
-      "Distinction"
+      "Fail"
     ],
     "percentages": [
-      37.9,
+      47.2,
       31.2,
-      21.6,
-      9.3
+      21.6
     ],
     "counts": [
-      12361,
+      15385,
       10156,
-      7052,
-      3024
+      7052
     ]
   },
   "demographics": {
@@ -44,7 +94,58 @@
         5231,
         1792,
         29
-      ]
+      ],
+      "class4": {
+        "Pass": [
+          8469,
+          3800,
+          92
+        ],
+        "Distinction": [
+          1863,
+          1120,
+          41
+        ],
+        "Withdrawn": [
+          7381,
+          2721,
+          54
+        ],
+        "Fail": [
+          5231,
+          1792,
+          29
+        ]
+      },
+      "class3": {
+        "Pass (incl. Distinction)": [
+          10332,
+          4920,
+          133
+        ],
+        "Withdrawn": [
+          7381,
+          2721,
+          54
+        ],
+        "Fail": [
+          5231,
+          1792,
+          29
+        ]
+      },
+      "class2": {
+        "Safe / Pass": [
+          10332,
+          4920,
+          133
+        ],
+        "At-Risk (Fail + Withdrawn)": [
+          12612,
+          4513,
+          83
+        ]
+      }
     },
     "by_gender": {
       "bands": [
@@ -62,7 +163,49 @@
       "fail": [
         3103,
         3949
-      ]
+      ],
+      "class4": {
+        "Pass": [
+          5735,
+          6626
+        ],
+        "Distinction": [
+          1394,
+          1630
+        ],
+        "Withdrawn": [
+          4486,
+          5670
+        ],
+        "Fail": [
+          3103,
+          3949
+        ]
+      },
+      "class3": {
+        "Pass (incl. Distinction)": [
+          7129,
+          8256
+        ],
+        "Withdrawn": [
+          4486,
+          5670
+        ],
+        "Fail": [
+          3103,
+          3949
+        ]
+      },
+      "class2": {
+        "Safe / Pass": [
+          7129,
+          8256
+        ],
+        "At-Risk (Fail + Withdrawn)": [
+          7589,
+          9619
+        ]
+      }
     }
   }
 }
