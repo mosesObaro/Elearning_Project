@@ -736,8 +736,37 @@
 
     <!-- Dashboard data-loading + rendering logic -->
     <script>
-        // Data directory path (supports both ../data/ and legacy ../backend/data/)
-        const DATA_BASE = '../data/';
+        // Dynamic resilient data-fetching helper with automatic candidate fallback
+        let resolvedDataBase = null;
+
+        async function fetchJSON(relativePath) {
+            if (resolvedDataBase) {
+                try {
+                    const resp = await fetch(resolvedDataBase + relativePath);
+                    if (resp.ok) return await resp.json();
+                } catch (e) {}
+            }
+            const candidates = [
+                '../data/',
+                './data/',
+                'data/',
+                '/data/',
+                '../backend/data/',
+                '/backend/data/'
+            ];
+            for (const prefix of candidates) {
+                try {
+                    const resp = await fetch(prefix + relativePath);
+                    if (resp.ok) {
+                        resolvedDataBase = prefix;
+                        return await resp.json();
+                    }
+                } catch (e) {
+                    // try next candidate path
+                }
+            }
+            throw new Error(`Failed to load ${relativePath} from any candidate path.`);
+        }
 
         const pageTitles = {
             'page1': { title: 'Course Overview', desc: 'Descriptive Analytics & Cohort Performance Metrics' },
@@ -965,7 +994,7 @@
         async function loadStudentProfile(studentId) {
             currentStudentId = studentId;
             const p = loadedProfiles[studentId] ||
-                (loadedProfiles[studentId] = await fetch(`${DATA_BASE}students/${studentId}.json`).then(r => r.json()));
+                (loadedProfiles[studentId] = await fetchJSON(`students/${studentId}.json`));
 
             document.getElementById('profile-name').innerText = `Student ID: ${p.student_id}`;
             document.getElementById('profile-meta').innerText =
@@ -1026,11 +1055,11 @@
         async function loadAll() {
             try {
                 const [cohort, engagement, predictions, featureImportance, index] = await Promise.all([
-                    fetch(DATA_BASE + 'cohort.json').then(r => r.json()),
-                    fetch(DATA_BASE + 'engagement.json').then(r => r.json()),
-                    fetch(DATA_BASE + 'predictions.json').then(r => r.json()),
-                    fetch(DATA_BASE + 'feature_importance.json').then(r => r.json()),
-                    fetch(DATA_BASE + 'students/index.json').then(r => r.json()),
+                    fetchJSON('cohort.json'),
+                    fetchJSON('engagement.json'),
+                    fetchJSON('predictions.json'),
+                    fetchJSON('feature_importance.json'),
+                    fetchJSON('students/index.json'),
                 ]);
 
                 cohortData = cohort;
