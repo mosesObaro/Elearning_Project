@@ -1,0 +1,120 @@
+{
+  "student_id": 2139273,
+  "module": "EEE",
+  "presentation": "2014B",
+  "gender": "M",
+  "age_band": "35-55",
+  "highest_education": "A Level or Equivalent",
+  "disability": "N",
+  "num_of_prev_attempts": 0,
+  "final_result": "Pass",
+  "risk_score": 0.42,
+  "risk_tier": "med",
+  "rf_risk_score": 0.36,
+  "rf_risk_tier": "low",
+  "mc_predicted": "Pass",
+  "engagement_level": "Moderate",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "student_clicks": [
+      12.0,
+      4.0,
+      117.0,
+      7.0,
+      82.0,
+      0.0,
+      9.0,
+      22.0
+    ],
+    "cohort_avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 5,
+      "student_score": 79.0,
+      "cohort_median_score": 90.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 10,
+      "student_score": 77.0,
+      "cohort_median_score": 84.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 17,
+      "student_score": 63.0,
+      "cohort_median_score": 80.0,
+      "is_late": true
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 22,
+      "student_score": 68.0,
+      "cohort_median_score": 79.0,
+      "is_late": true
+    }
+  ],
+  "top_shap_factors": [
+    {
+      "feature": "Unregistered before day 30",
+      "impact": -0.5611864042110302,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Assessments submitted by day 30",
+      "impact": 0.39062522431250074,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Quiz clicks",
+      "impact": -0.29636220087438936,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Module: FFF",
+      "impact": -0.23229563478521775,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Prior education: Lower Than A Level",
+      "impact": -0.20270106101091334,
+      "direction": "decreases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "text": "Review TMA feedback: student scored 63% vs cohort median 80%.",
+      "recommended": true
+    },
+    {
+      "text": "Follow up on late assessment submissions before the next deadline.",
+      "recommended": true
+    },
+    {
+      "text": "Assign to a peer study group for the next assessment.",
+      "recommended": true
+    }
+  ]
+}

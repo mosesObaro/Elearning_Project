@@ -1,0 +1,92 @@
+{
+  "binary": {
+    "model_name": "LightGBM (tuned, binary at-risk)",
+    "metric": "Mean |SHAP value|",
+    "labels": [
+      "Assessments submitted by day 30",
+      "vle_clicks_rel_cohort",
+      "Mean assessment score so far",
+      "Clicks in the last 7 days",
+      "Week 4 clicks",
+      "Prior education: Lower Than A Level",
+      "Lowest assessment score so far",
+      "Module: GGG",
+      "Module: DDD",
+      "Module: FFF",
+      "Average days submitted before deadline",
+      "Week 3 clicks",
+      "Distinct active days on VLE: last7",
+      "Week 2 clicks",
+      "Credits studied this presentation"
+    ],
+    "values": [
+      0.4538338208658664,
+      0.40242275270647837,
+      0.24561221853706477,
+      0.22439058006986076,
+      0.2157644492833928,
+      0.2069305105587405,
+      0.19296872789392264,
+      0.17419515185447454,
+      0.14392808033322607,
+      0.13950250630723127,
+      0.13831418969549225,
+      0.12111855167344292,
+      0.12080105953684563,
+      0.10161655960287608,
+      0.0656905466525783
+    ]
+  },
+  "multiclass": {
+    "model_name": "Random Forest (4-class outcome)",
+    "metric": "Mean decrease in impurity",
+    "labels": [
+      "vle_clicks_rel_cohort",
+      "Mean assessment score so far",
+      "Distinct active days on VLE: last7",
+      "Lowest assessment score so far",
+      "Week 4 clicks",
+      "Prior education: Lower Than A Level",
+      "Distinct active days on VLE",
+      "Total VLE clicks (day 0-30)",
+      "Distinct VLE activity types used",
+      "Distinct VLE resources visited",
+      "Assessments submitted by day 30",
+      "Module: GGG",
+      "Clicks in the last 7 days",
+      "Prior education: A Level or Equivalent",
+      "Homepage clicks"
+    ],
+    "values": [
+      0.06082286074801483,
+      0.0475776530123907,
+      0.04413593545310823,
+      0.04202686894311321,
+      0.03648358452114364,
+      0.036397577021966866,
+      0.03629716196487686,
+      0.031784086755868746,
+      0.030825954820706093,
+      0.029551862748351206,
+      0.028382839625259938,
+      0.026966856403463232,
+      0.026329642810529547,
+      0.02582432922551568,
+      0.02537884059944413
+    ]
+  },
+  "interpretation_cards": [
+    {
+      "title": "Initial VLE Interaction Volume",
+      "text": "Students with low click counts in the first weeks of the module carry a substantially higher baseline probability of withdrawal or failure."
+    },
+    {
+      "title": "Assignment Submission Timeliness",
+      "text": "Submitting the first continuous assessment (TMA1) late or missing it entirely is one of the strongest single predictors of a poor outcome."
+    },
+    {
+      "title": "Early Assessment Performance",
+      "text": "Low scores on the earliest assessments are a direct signal that a student is struggling with the material, independent of engagement."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "student_id": 340962,
+    "module": "BBB",
+    "risk_tier": "high",
+    "risk_score": 0.989,
+    "final_result": "Withdrawn"
+  },
+  {
+    "student_id": 555035,
+    "module": "BBB",
+    "risk_tier": "high",
+    "risk_score": 0.844,
+    "final_result": "Withdrawn"
+  },
+  {
+    "student_id": 578427,
+    "module": "DDD",
+    "risk_tier": "high",
+    "risk_score": 0.861,
+    "final_result": "Withdrawn"
+  },
+  {
+    "student_id": 633205,
+    "module": "CCC",
+    "risk_tier": "high",
+    "risk_score": 0.978,
+    "final_result": "Withdrawn"
+  },
+  {
+    "student_id": 1960479,
+    "module": "CCC",
+    "risk_tier": "med",
+    "risk_score": 0.642,
+    "final_result": "Pass"
+  },
+  {
+    "student_id": 2574365,
+    "module": "BBB",
+    "risk_tier": "med",
+    "risk_score": 0.555,
+    "final_result": "Distinction"
+  },
+  {
+    "student_id": 610650,
+    "module": "CCC",
+    "risk_tier": "med",
+    "risk_score": 0.422,
+    "final_result": "Pass"
+  },
+  {
+    "student_id": 524407,
+    "module": "FFF",
+    "risk_tier": "low",
+    "risk_score": 0.353,
+    "final_result": "Pass"
+  },
+  {
+    "student_id": 562857,
+    "module": "BBB",
+    "risk_tier": "low",
+    "risk_score": 0.243,
+    "final_result": "Pass"
+  },
+  {
+    "student_id": 319884,
+    "module": "FFF",
+    "risk_tier": "low",
+    "risk_score": 0.081,
+    "final_result": "Pass"
+  }
+]

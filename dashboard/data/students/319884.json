@@ -1,0 +1,168 @@
+{
+  "student_id": 319884,
+  "module": "FFF",
+  "presentation": "2013B",
+  "gender": "F",
+  "age_band": "35-55",
+  "highest_education": "A Level or Equivalent",
+  "disability": "N",
+  "num_of_prev_attempts": 0,
+  "final_result": "Pass",
+  "risk_score": 0.081,
+  "risk_tier": "low",
+  "rf_risk_score": 0.156,
+  "rf_risk_tier": "low",
+  "mc_predicted": "Pass",
+  "engagement_level": "High",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "student_clicks": [
+      235.0,
+      98.0,
+      103.0,
+      149.0,
+      176.0,
+      219.0,
+      147.0,
+      67.0
+    ],
+    "cohort_avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 3,
+      "student_score": 94.0,
+      "cohort_median_score": 82.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 7,
+      "student_score": 98.0,
+      "cohort_median_score": 78.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 13,
+      "student_score": 83.0,
+      "cohort_median_score": 77.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 19,
+      "student_score": 80.0,
+      "cohort_median_score": 78.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 24,
+      "student_score": 69.0,
+      "cohort_median_score": 82.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 88.0,
+      "cohort_median_score": 84.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 94.0,
+      "cohort_median_score": 90.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 84.0,
+      "cohort_median_score": 78.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 90.0,
+      "cohort_median_score": 79.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 84.0,
+      "cohort_median_score": 80.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 86.0,
+      "cohort_median_score": 78.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 32,
+      "student_score": 86.0,
+      "cohort_median_score": 78.0,
+      "is_late": false
+    }
+  ],
+  "top_shap_factors": [
+    {
+      "feature": "vle_clicks_rel_cohort",
+      "impact": -0.4639374432771783,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Mean assessment score so far",
+      "impact": -0.40589420963241585,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Lowest assessment score so far",
+      "impact": -0.27241378501913344,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Assessments submitted by day 30",
+      "impact": -0.262727350135081,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Module: FFF",
+      "impact": 0.23078751303844777,
+      "direction": "increases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "text": "Assign to a peer study group for the next assessment.",
+      "recommended": false
+    }
+  ]
+}

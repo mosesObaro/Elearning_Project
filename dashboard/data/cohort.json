@@ -1,0 +1,68 @@
+{
+  "total_enrolled": 32593,
+  "pass_rate": 47.2,
+  "withdrawal_rate": 31.2,
+  "avg_assessment_score": 75.8,
+  "outcomes": {
+    "labels": [
+      "Pass",
+      "Withdrawn",
+      "Fail",
+      "Distinction"
+    ],
+    "percentages": [
+      37.9,
+      31.2,
+      21.6,
+      9.3
+    ],
+    "counts": [
+      12361,
+      10156,
+      7052,
+      3024
+    ]
+  },
+  "demographics": {
+    "by_age": {
+      "bands": [
+        "0-35",
+        "35-55",
+        "55<="
+      ],
+      "pass": [
+        10332,
+        4920,
+        133
+      ],
+      "withdrawal": [
+        7381,
+        2721,
+        54
+      ],
+      "fail": [
+        5231,
+        1792,
+        29
+      ]
+    },
+    "by_gender": {
+      "bands": [
+        "Female",
+        "Male"
+      ],
+      "pass": [
+        7129,
+        8256
+      ],
+      "withdrawal": [
+        4486,
+        5670
+      ],
+      "fail": [
+        3103,
+        3949
+      ]
+    }
+  }
+}

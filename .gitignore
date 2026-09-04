@@ -1,12 +1,14 @@
 .venv/
+venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
-features_day*.parquet
-model_*.joblib
-# raw clickstream is 450MB+, exceeds GitHub's file size limit; download separately
-# (see README) and place at OULAD/studentVle.csv to regenerate features locally
+.DS_Store
+
+# Heavy raw clickstream data (>100MB exceeds GitHub limit; downloaded separately)
 OULAD/studentVle.csv
 OULAD/e-learning.code-workspace
-# dashboard/ is its own git repo (deployed separately to Netlify)
-dashboard/
+
+# Temporary / OS files
+*.tmp
+*.log

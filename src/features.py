@@ -169,13 +169,9 @@ def build_registration_features(data_dir: str,
     # how early the student registered (negative = before course start)
     reg["reg_date"] = reg["date_registration"]
     reg["registered_late"] = (reg["date_registration"] > 0).astype("int8")
-    # unregistration observable by the cutoff (strong early drop signal)
-    reg["unregistered_by_cutoff"] = (
-        reg["date_unregistration"].notna()
-        & (reg["date_unregistration"] <= cutoff_day)
-    ).astype("int8")
+    # Note: unregistered_by_cutoff removed to eliminate administrative withdrawal leakage (Implementation Review §2.3)
     cols = ["code_module", "code_presentation", "id_student",
-            "reg_date", "registered_late", "unregistered_by_cutoff"]
+            "reg_date", "registered_late"]
     return reg[cols]
 
 
@@ -195,8 +191,10 @@ def build_dataset(data_dir: str, cutoff_day: int = CUTOFF_DAY) -> pd.DataFrame:
 
     info = _read_csv(data_dir, "studentInfo.csv")
     info["at_risk"] = info["final_result"].isin(["Fail", "Withdrawn"]).astype("int8")
+    # 3-class target mapping for Chapter 4 Tables 4.1, 4.5, 4.6 (Distinction merged into Pass)
+    info["outcome_3class"] = info["final_result"].replace({"Distinction": "Pass"})
 
-    df = info[keys + DEMOGRAPHIC_COLS[:-2] + ["final_result", "at_risk"]].copy()
+    df = info[keys + DEMOGRAPHIC_COLS[:-2] + ["final_result", "outcome_3class", "at_risk"]].copy()
 
     df = df.merge(build_registration_features(data_dir, cutoff_day), on=keys, how="left")
     df = df.merge(build_assessment_features(data_dir, cutoff_day), on=keys, how="left")
@@ -210,6 +208,11 @@ def build_dataset(data_dir: str, cutoff_day: int = CUTOFF_DAY) -> pd.DataFrame:
     for c in ["asmt_any_late", "asmt_any_banked"]:
         df[c] = df[c].fillna(0)
 
+    # Relative / transferable engagement features (scale-invariant for university cross-validation)
+    cohort_mean_clicks = df.groupby(["code_module", "code_presentation"])["vle_total_clicks"].transform("mean")
+    df["vle_clicks_rel_cohort"] = np.where(cohort_mean_clicks > 0, (df["vle_total_clicks"] / cohort_mean_clicks).round(4), 1.0)
+    df["vle_clicks_per_active_day"] = np.where(df["vle_active_days"] > 0, (df["vle_total_clicks"] / df["vle_active_days"]).round(2), 0.0)
+
     return df
 
 
@@ -218,9 +221,14 @@ if __name__ == "__main__":
     dd = sys.argv[1] if len(sys.argv) > 1 else "OULAD"
     cutoff = int(sys.argv[2]) if len(sys.argv) > 2 else CUTOFF_DAY
     out = build_dataset(dd, cutoff)
-    fname = f"features_day{cutoff}.parquet"
-    print("cutoff_day:", cutoff, "| shape:", out.shape)
-    print("at_risk rate:", round(out["at_risk"].mean(), 4))
-    print("final_result mix:\n", out["final_result"].value_counts(normalize=True).round(3))
-    out.to_parquet(fname, index=False)
-    print("saved", fname)
+    
+    # Save both to root and data/ directory for maximum compatibility
+    os.makedirs("data", exist_ok=True)
+    out.to_parquet(f"data/features_day{cutoff}.parquet", index=False)
+    out.to_parquet(f"features_day{cutoff}.parquet", index=False)
+    
+    print(f"cutoff_day: {cutoff} | shape: {out.shape}")
+    print(f"at_risk rate: {round(out['at_risk'].mean(), 4)}")
+    print("3-class distribution:\n", out["outcome_3class"].value_counts(normalize=True).round(3))
+    print("4-class distribution:\n", out["final_result"].value_counts(normalize=True).round(3))
+    print(f"saved data/features_day{cutoff}.parquet and features_day{cutoff}.parquet")

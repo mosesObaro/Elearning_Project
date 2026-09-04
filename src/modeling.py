@@ -20,7 +20,7 @@ TEST_PRESENTATIONS = ["2014J"]     # latest cohort -> held-out "future" test set
 # categorical inputs (code_presentation is the split variable, so it is excluded)
 CATEGORICAL = ["gender", "region", "highest_education", "imd_band",
                "age_band", "disability", "code_module"]
-DROP = ["id_student", "code_presentation", "final_result", "at_risk"]
+DROP = ["id_student", "code_presentation", "final_result", "outcome_3class", "at_risk"]
 
 KEYS = ["code_module", "code_presentation", "id_student"]
 
@@ -67,6 +67,101 @@ def build_preprocessor(numeric, categorical, scale: bool = False) -> ColumnTrans
                           ("oh", OneHotEncoder(handle_unknown="ignore"))]),
          categorical),
     ])
+
+
+def build_pipeline(model, numeric, categorical, scale: bool = False,
+                   resampling: str = "none", random_state: int = RANDOM_STATE):
+    """Construct an imblearn Pipeline ensuring SMOTE runs strictly inside training folds."""
+    from imblearn.pipeline import Pipeline as ImbPipeline
+    from imblearn.over_sampling import SMOTE
+
+    pre = build_preprocessor(numeric, categorical, scale=scale)
+    steps = [("pre", pre)]
+    if resampling.lower() == "smote":
+        steps.append(("smote", SMOTE(random_state=random_state)))
+    steps.append(("clf", model))
+    return ImbPipeline(steps)
+
+
+def evaluate_cv(pipe, X, y, cv: int = 5, is_multiclass: bool = False):
+    """5-fold Stratified Cross-Validation computing mean ± SD for Chapter 4 Table 4.4."""
+    from sklearn.model_selection import StratifiedKFold
+    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+
+    skf = StratifiedKFold(n_splits=cv, shuffle=True, random_state=RANDOM_STATE)
+    accs, precs, recs, f1s, aucs = [], [], [], [], []
+
+    for train_idx, val_idx in skf.split(X, y):
+        X_tr, X_val = X.iloc[train_idx], X.iloc[val_idx]
+        y_tr, y_val = y.iloc[train_idx], y.iloc[val_idx]
+
+        pipe.fit(X_tr, y_tr)
+        preds = pipe.predict(X_val)
+        probs = pipe.predict_proba(X_val)
+
+        accs.append(accuracy_score(y_val, preds))
+        avg_mode = "macro" if is_multiclass else "binary"
+        precs.append(precision_score(y_val, preds, average=avg_mode, zero_division=0))
+        recs.append(recall_score(y_val, preds, average=avg_mode, zero_division=0))
+        f1s.append(f1_score(y_val, preds, average=avg_mode, zero_division=0))
+
+        if is_multiclass:
+            try:
+                aucs.append(roc_auc_score(y_val, probs, multi_class="ovr", average="macro"))
+            except Exception:
+                aucs.append(np.nan)
+        else:
+            aucs.append(roc_auc_score(y_val, probs[:, 1]))
+
+    return {
+        "Accuracy": f"{np.mean(accs):.3f} ± {np.std(accs):.3f}",
+        "Precision": f"{np.mean(precs):.3f} ± {np.std(precs):.3f}",
+        "Recall": f"{np.mean(recs):.3f} ± {np.std(recs):.3f}",
+        "F1": f"{np.mean(f1s):.3f} ± {np.std(f1s):.3f}",
+        "ROC-AUC": f"{np.nanmean(aucs):.3f} ± {np.nanstd(aucs):.3f}",
+        "acc_mean": np.mean(accs), "f1_mean": np.mean(f1s), "auc_mean": np.nanmean(aucs)
+    }
+
+
+def evaluate_holdout(pipe, X_tr, y_tr, X_te, y_te, is_multiclass: bool = False, target_names: list = None):
+    """Evaluate pipeline on held-out test cohort (2014J) for Chapter 4 Tables 4.2 & 4.5."""
+    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, confusion_matrix, classification_report
+
+    pipe.fit(X_tr, y_tr)
+    preds = pipe.predict(X_te)
+    probs = pipe.predict_proba(X_te)
+
+    avg_mode = "macro" if is_multiclass else "binary"
+    acc = accuracy_score(y_te, preds)
+    prec = precision_score(y_te, preds, average=avg_mode, zero_division=0)
+    rec = recall_score(y_te, preds, average=avg_mode, zero_division=0)
+    f1 = f1_score(y_te, preds, average=avg_mode, zero_division=0)
+
+    if is_multiclass:
+        try:
+            auc = roc_auc_score(y_te, probs, multi_class="ovr", average="macro")
+        except Exception:
+            auc = np.nan
+    else:
+        auc = roc_auc_score(y_te, probs[:, 1])
+
+    cm = confusion_matrix(y_te, preds)
+    if target_names is not None:
+        report = classification_report(y_te, preds, target_names=target_names, output_dict=True, zero_division=0)
+    else:
+        report = classification_report(y_te, preds, output_dict=True, zero_division=0)
+
+    return {
+        "Accuracy": round(acc, 3),
+        "Precision": round(prec, 3),
+        "Recall": round(rec, 3),
+        "F1": round(f1, 3),
+        "ROC-AUC": round(auc, 3),
+        "confusion_matrix": cm,
+        "classification_report": report,
+        "preds": preds,
+        "probs": probs
+    }
 
 
 # ---------------------------------------------------------------------------

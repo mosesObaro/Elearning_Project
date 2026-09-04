@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Insight Analysis System - Interactive Dashboard Prototype</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-body: #0b0f19;
+            --bg-sidebar: #111827;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --border-card: rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #a855f7;
+            --accent-red: #ef4444;
+            --accent-amber: #f59e0b;
+            --accent-green: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-card);
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem 1rem;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(90deg, #fff, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 0.8rem 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .nav-item button:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .nav-item button.active {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.15), transparent);
+            color: var(--accent-cyan);
+            border-left: 3px solid var(--accent-cyan);
+        }
+
+        .nav-item button i {
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-card);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Main Content Area */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        header {
+            padding: 1.25rem 2rem;
+            background-color: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-card);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .page-header-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .page-header-title p {
+            font-size: 0.825rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .filter-select {
+            background-color: #1e293b;
+            border: 1px solid var(--border-card);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .badge-live {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-static {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-cyan);
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .content-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .page-view {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .page-view.active {
+            display: flex;
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .kpi-subtext {
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .text-green { color: var(--accent-green); }
+        .text-red { color: var(--accent-red); }
+        .text-amber { color: var(--accent-amber); }
+        .text-cyan { color: var(--accent-cyan); }
+        .text-purple { color: var(--accent-purple); }
+
+        /* Dashboard Grid Layouts */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .grid-3col {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .card-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+        }
+
+        /* Predictive Table Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        th {
+            background-color: rgba(15, 23, 42, 0.8);
+            color: var(--text-secondary);
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .risk-high { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .risk-medium { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .risk-low { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+
+        /* Student Profile Elements */
+        .profile-header-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .profile-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #475569, #334155);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .intervention-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .intervention-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+
+        .intervention-item input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: var(--accent-cyan);
+        }
+
+        .empty-note {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+
+        .shap-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.82rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="brand-title">E-Learning Analytics<br><span style="font-size: 0.75rem; color: var(--accent-cyan);">Insight System</span></div>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item">
+                <button class="active" onclick="switchPage('page1', this)">
+                    <i class="fa-solid fa-chart-pie"></i> Course Overview
+                </button>
+            </li>
+            <li class="nav-item">
+                <button onclick="switchPage('page2', this)">
+                    <i class="fa-solid fa-chart-line"></i> Engagement Analytics
+                </button>
+            </li>
+            <li class="nav-item">
+                <button onclick="switchPage('page3', this)">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Predictive Insights
+                </button>
+            </li>
+            <li class="nav-item">
+                <button onclick="switchPage('page4', this)">
+                    <i class="fa-solid fa-diagram-project"></i> Feature Importance
+                </button>
+            </li>
+            <li class="nav-item">
+                <button onclick="switchPage('page5', this)">
+                    <i class="fa-solid fa-id-card"></i> Student Profile
+                </button>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p><strong>MSc Project Prototype</strong></p>
+            <p>Dataset: OULAD (Open University)</p>
+            <p>Binary: LightGBM &middot; Multi-class: Random Forest</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Top Header Bar -->
+        <header>
+            <div class="page-header-title">
+                <h1 id="current-page-title">Course Overview</h1>
+                <p id="current-page-desc">Descriptive Analytics & Cohort Performance Metrics</p>
+            </div>
+            <div class="header-actions">
+                <span class="badge-static"><i class="fa-solid fa-database"></i>&nbsp; Cohort: 2013B-2014J combined</span>
+                <div class="badge-live" id="data-status">
+                    <div class="pulse-dot"></div> Loading data&hellip;
+                </div>
+            </div>
+        </header>
+
+        <div class="content-body">
+
+            <!-- PAGE 1: COURSE OVERVIEW -->
+            <div id="page1" class="page-view active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">Total Enrolled Students <i class="fa-solid fa-users text-cyan"></i></div>
+                        <div class="kpi-value" id="kpi-total">&mdash;</div>
+                        <div class="kpi-subtext text-cyan" id="kpi-total-sub"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">Pass Rate (incl. Distinction) <i class="fa-solid fa-circle-check text-green"></i></div>
+                        <div class="kpi-value" id="kpi-pass">&mdash;</div>
+                        <div class="kpi-subtext text-green" id="kpi-pass-sub"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">Withdrawal Rate <i class="fa-solid fa-user-minus text-red"></i></div>
+                        <div class="kpi-value" id="kpi-withdrawal">&mdash;</div>
+                        <div class="kpi-subtext text-red" id="kpi-withdrawal-sub"></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">Average Assessment Score <i class="fa-solid fa-award text-amber"></i></div>
+                        <div class="kpi-value" id="kpi-score">&mdash;</div>
+                        <div class="kpi-subtext text-amber" id="kpi-score-sub">Course-wide, all TMA/CMA/Exam</div>
+                    </div>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-chart-pie text-cyan"></i> Student Academic Outcomes</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartOutcome"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-chart-bar text-purple"></i> Demographic Breakdown</div>
+                            <select class="filter-select" id="demographic-switch">
+                                <option value="by_age">By Age Band</option>
+                                <option value="by_gender">By Gender</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartDemographics"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: ENGAGEMENT ANALYTICS -->
+            <div id="page2" class="page-view">
+                <div class="grid-3col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-wave-square text-cyan"></i> Weekly VLE Interaction Trend (Clicks/Student)</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartEngagementTrend"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-pie-chart text-amber"></i> VLE Resource Share</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartVleShare"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title"><i class="fa-solid fa-triangle-exclamation text-red"></i> Disengagement Alert Panel (2+ Zero-Activity Weeks)</div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Module</th>
+                                    <th>Zero Activity Duration</th>
+                                    <th>Last Active Week</th>
+                                    <th>VLE Activity Quintile</th>
+                                    <th>Status Flag</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-disengagement"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 3: PREDICTIVE INSIGHTS -->
+            <div id="page3" class="page-view">
+                <div class="grid-3col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-user-gear text-cyan"></i> At-Risk Student Predictive Table</div>
+                            <div class="card-header-actions">
+                                <select class="filter-select" id="model-switch">
+                                    <option value="binary">LightGBM &mdash; Binary Risk</option>
+                                    <option value="multiclass">Random Forest &mdash; Binary Risk</option>
+                                </select>
+                                <select class="filter-select" id="risk-tier-filter">
+                                    <option value="all">All Risk Tiers</option>
+                                    <option value="high">High Risk (&gt;70%)</option>
+                                    <option value="med">Medium Risk (40-70%)</option>
+                                    <option value="low">Low Risk (&lt;40%)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Module</th>
+                                        <th>Actual Outcome</th>
+                                        <th id="th-predicted">Predicted Outcome</th>
+                                        <th id="th-score">Withdrawal Risk</th>
+                                        <th>Engagement Level</th>
+                                        <th>Action Tier</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-predictions"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title" id="risk-spread-title"><i class="fa-solid fa-chart-column text-purple"></i> Risk Score Spread</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartRiskSpread"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 4: FEATURE IMPORTANCE -->
+            <div id="page4" class="page-view">
+                <div class="grid-2col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title" id="fi-title"><i class="fa-solid fa-list-ol text-cyan"></i> Top 15 Predictors</div>
+                            <select class="filter-select" id="feature-model-switch">
+                                <option value="binary">LightGBM (SHAP)</option>
+                                <option value="multiclass">Random Forest (Impurity)</option>
+                            </select>
+                        </div>
+                        <div class="chart-container" style="height: 340px;">
+                            <canvas id="chartFeatureImportance"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-lightbulb text-amber"></i> Interpretations</div>
+                        </div>
+                        <div id="interpretation-cards" style="display: flex; flex-direction: column; gap: 0.85rem; overflow-y: auto; max-height: 340px; padding-right: 0.5rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 5: STUDENT PROFILE -->
+            <div id="page5" class="page-view">
+                <div class="profile-header-card">
+                    <div class="profile-user-info">
+                        <div class="user-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                        <div>
+                            <h2 id="profile-name">Student</h2>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;" id="profile-meta"></p>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.75rem;">
+                        <select class="filter-select" id="student-picker"></select>
+                        <span class="risk-badge risk-high" style="font-size: 1rem; padding: 0.5rem 1rem;" id="profile-risk-badge">&mdash;</span>
+                    </div>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-chart-line text-cyan"></i> Weekly Engagement: Student vs Cohort Average</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartStudentTrajectory"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-clipboard-check text-green"></i> Assessment Performance Timeline</div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chartStudentAssessments"></canvas>
+                        </div>
+                        <div class="empty-note" id="no-assessments-note" style="display:none;">No TMA/CMA/Exam submissions on record for this student.</div>
+                    </div>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-bullseye text-amber"></i> Actionable Intervention Recommendations</div>
+                        </div>
+                        <div class="intervention-card" id="intervention-list"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title"><i class="fa-solid fa-magnifying-glass-chart text-purple"></i> Top SHAP Risk Factors (Binary Model)</div>
+                        </div>
+                        <div id="shap-list"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dashboard data-loading + rendering logic -->
+    <script>
+        const DATA_BASE = '../backend/data/';
+
+        const pageTitles = {
+            'page1': { title: 'Course Overview', desc: 'Descriptive Analytics & Cohort Performance Metrics' },
+            'page2': { title: 'Engagement Analytics', desc: 'Diagnostic Analytics & VLE Interaction Patterns' },
+            'page3': { title: 'Predictive Insights', desc: 'Predictive Analytics & Probabilistic Risk Tiers' },
+            'page4': { title: 'Feature Importance', desc: 'Explainability Analytics & Model Decision Rules' },
+            'page5': { title: 'Student Profile', desc: 'Prescriptive Analytics & Actionable Interventions' }
+        };
+
+        // Chart.js sizes a canvas from its container at creation time, and pie/
+        // doughnut charts in particular don't recover if that container was
+        // display:none. So charts are only ever (re)created once their page is
+        // actually visible, via this per-page render dispatch on tab switch.
+        const pageRenderers = {
+            page1: () => cohortData && renderCohort(cohortData),
+            page2: () => engagementData && renderEngagement(engagementData),
+            page3: () => predictionsData && renderPredictions(),
+            page4: () => featureImportanceData && renderFeatureImportance(),
+            page5: () => currentStudentId && loadStudentProfile(currentStudentId),
+        };
+
+        function switchPage(pageId, btn) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item button').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            btn.classList.add('active');
+
+            document.getElementById('current-page-title').innerText = pageTitles[pageId].title;
+            document.getElementById('current-page-desc').innerText = pageTitles[pageId].desc;
+
+            pageRenderers[pageId]();
+        }
+
+        const chartColors = {
+            cyan: '#38bdf8', blue: '#3b82f6', purple: '#a855f7',
+            red: '#ef4444', amber: '#f59e0b', green: '#10b981', grey: '#64748b'
+        };
+        const axisOpts = {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+        };
+
+        let charts = {};
+        function upsertChart(id, config) {
+            if (charts[id]) charts[id].destroy();
+            charts[id] = new Chart(document.getElementById(id), config);
+        }
+
+        function riskTierClass(tier) {
+            return tier === 'high' ? 'risk-high' : tier === 'med' ? 'risk-medium' : 'risk-low';
+        }
+        function riskTierLabel(tier) {
+            return tier === 'high' ? '\u{1F534} High Risk' : tier === 'med' ? '\u{1F7E1} Medium Risk' : '\u{1F7E2} Low Risk';
+        }
+
+        // ---------------- Course Overview ----------------
+        let cohortData = null;
+        function renderCohort(d) {
+            document.getElementById('kpi-total').innerText = d.total_enrolled.toLocaleString();
+            document.getElementById('kpi-total-sub').innerText = '4 presentations, 2013B–2014J';
+            document.getElementById('kpi-pass').innerText = d.pass_rate + '%';
+            document.getElementById('kpi-pass-sub').innerText = 'of ' + d.total_enrolled.toLocaleString() + ' students';
+            document.getElementById('kpi-withdrawal').innerText = d.withdrawal_rate + '%';
+            document.getElementById('kpi-withdrawal-sub').innerText = 'Primary early-warning flag';
+            document.getElementById('kpi-score').innerText = d.avg_assessment_score + ' / 100';
+
+            const outcomeColors = { Pass: chartColors.green, Withdrawn: chartColors.amber,
+                                     Fail: chartColors.red, Distinction: chartColors.purple };
+            upsertChart('chartOutcome', {
+                type: 'doughnut',
+                data: {
+                    labels: d.outcomes.labels.map((l, i) => `${l} (${d.outcomes.percentages[i]}%)`),
+                    datasets: [{ data: d.outcomes.percentages,
+                                 backgroundColor: d.outcomes.labels.map(l => outcomeColors[l] || chartColors.grey),
+                                 borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false,
+                           plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+            });
+
+            renderDemographics(d.demographics);
+        }
+
+        let demographicsData = null;
+        function renderDemographics(demographics) {
+            if (demographics) demographicsData = demographics;
+            const dim = document.getElementById('demographic-switch').value;
+            const demo = demographicsData[dim];
+            upsertChart('chartDemographics', {
+                type: 'bar',
+                data: {
+                    labels: demo.bands,
+                    datasets: [
+                        { label: 'Pass (incl. Distinction)', data: demo.pass, backgroundColor: chartColors.green },
+                        { label: 'Withdrawal', data: demo.withdrawal, backgroundColor: chartColors.amber },
+                        { label: 'Fail', data: demo.fail, backgroundColor: chartColors.red }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                           plugins: { legend: { labels: { color: '#94a3b8' } } } }
+            });
+        }
+
+        // ---------------- Engagement Analytics ----------------
+        let engagementData = null;
+        function renderEngagement(d) {
+            upsertChart('chartEngagementTrend', {
+                type: 'line',
+                data: { labels: d.weekly_trend.labels,
+                        datasets: [{ label: 'Avg Clicks / Student', data: d.weekly_trend.avg_clicks,
+                                     borderColor: chartColors.cyan, backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                                     fill: true, tension: 0.3 }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                           plugins: { legend: { labels: { color: '#94a3b8' } } } }
+            });
+
+            upsertChart('chartVleShare', {
+                type: 'pie',
+                data: { labels: d.vle_resource_share.labels,
+                        datasets: [{ data: d.vle_resource_share.percentages,
+                                     backgroundColor: [chartColors.cyan, chartColors.purple, chartColors.amber,
+                                                       chartColors.green, chartColors.blue, chartColors.red, chartColors.grey],
+                                     borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false,
+                           plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } }
+            });
+
+            const tbody = document.getElementById('tbody-disengagement');
+            tbody.innerHTML = d.disengagement_alerts.map(r => `
+                <tr>
+                    <td><strong>${r.student_id}</strong></td>
+                    <td>${r.module}</td>
+                    <td class="${r.zero_weeks >= 3 ? 'text-red' : 'text-amber'}">${r.zero_weeks} Consecutive Weeks</td>
+                    <td>${r.last_active_week > 0 ? 'Week ' + r.last_active_week : 'Never active'}</td>
+                    <td>${r.quintile}</td>
+                    <td><span class="risk-badge ${r.status === 'Critical Drop-off' ? 'risk-high' : 'risk-medium'}">${r.status}</span></td>
+                </tr>`).join('');
+        }
+
+        // ---------------- Predictive Insights ----------------
+        let predictionsData = null;
+        function renderPredictions() {
+            const d = predictionsData;
+            const model = document.getElementById('model-switch').value;
+            const tierFilter = document.getElementById('risk-tier-filter').value;
+
+            // Both models are shown as binary at-risk classifiers: LightGBM natively,
+            // Random Forest by collapsing its 4-class probabilities onto Fail+Withdrawn.
+            const scoreField = model === 'binary' ? 'risk_score' : 'rf_risk_score';
+            const tierField = model === 'binary' ? 'risk_tier' : 'rf_risk_tier';
+            const spread = model === 'binary' ? d.risk_spread : d.rf_risk_spread;
+
+            document.getElementById('th-predicted').innerText = 'Predicted Outcome';
+            document.getElementById('th-score').innerText = 'Withdrawal Risk';
+
+            let rows = d.students;
+            if (tierFilter !== 'all') rows = rows.filter(r => r[tierField] === tierFilter);
+
+            const tbody = document.getElementById('tbody-predictions');
+            tbody.innerHTML = rows.map(r => {
+                const tier = r[tierField];
+                const predicted = tier === 'low' ? 'Likely Pass' : (r.final_result === 'Fail' ? 'Fail' : 'Withdrawal');
+                const score = (r[scoreField] * 100).toFixed(1) + '%';
+                return `<tr>
+                    <td><strong>${r.student_id}</strong></td>
+                    <td>${r.module}</td>
+                    <td>${r.final_result}</td>
+                    <td>${predicted}</td>
+                    <td><strong>${score}</strong></td>
+                    <td>${r.engagement_level} (${r.avg_weekly_clicks} clicks/wk)</td>
+                    <td><span class="risk-badge ${riskTierClass(tier)}">${riskTierLabel(tier)}</span></td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('risk-spread-title').innerHTML =
+                '<i class="fa-solid fa-chart-column text-purple"></i> Risk Score Spread';
+            upsertChart('chartRiskSpread', {
+                type: 'bar',
+                data: { labels: spread.labels,
+                        datasets: [{ label: 'Student Count', data: spread.counts,
+                                     backgroundColor: [chartColors.green, chartColors.green, chartColors.amber,
+                                                       chartColors.red, chartColors.red] }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                           plugins: { legend: { display: false } } }
+            });
+        }
+
+        // ---------------- Feature Importance ----------------
+        let featureImportanceData = null;
+        function renderFeatureImportance() {
+            const model = document.getElementById('feature-model-switch').value;
+            const d = featureImportanceData[model];
+            document.getElementById('fi-title').innerHTML =
+                `<i class="fa-solid fa-list-ol text-cyan"></i> Top ${d.labels.length} Predictors &mdash; ${d.model_name}`;
+
+            upsertChart('chartFeatureImportance', {
+                type: 'bar',
+                data: { labels: d.labels, datasets: [{ label: d.metric, data: d.values, backgroundColor: chartColors.cyan }] },
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                           plugins: { legend: { display: false } } }
+            });
+
+            const cards = featureImportanceData.interpretation_cards;
+            document.getElementById('interpretation-cards').innerHTML = cards.map((c, i) => `
+                <div class="intervention-card">
+                    <strong>${i + 1}. ${c.title}</strong>
+                    <p style="font-size: 0.82rem; color: var(--text-secondary);">${c.text}</p>
+                </div>`).join('') || '<p class="empty-note">No matching interpretation cards for this model\'s top features.</p>';
+        }
+
+        // ---------------- Student Profile ----------------
+        let studentIndex = [];
+        let currentStudentId = null;
+        let loadedProfiles = {};
+        function populateStudentPicker() {
+            const sel = document.getElementById('student-picker');
+            sel.innerHTML = studentIndex.map(s =>
+                `<option value="${s.student_id}">Student ${s.student_id} — ${s.module} — ${s.risk_tier.toUpperCase()} risk — actual: ${s.final_result}</option>`
+            ).join('');
+            currentStudentId = studentIndex.length ? studentIndex[0].student_id : null;
+            sel.addEventListener('change', () => { currentStudentId = sel.value; loadStudentProfile(sel.value); });
+        }
+
+        async function loadStudentProfile(studentId) {
+            currentStudentId = studentId;
+            const p = loadedProfiles[studentId] ||
+                (loadedProfiles[studentId] = await fetch(`${DATA_BASE}students/${studentId}.json`).then(r => r.json()));
+
+            document.getElementById('profile-name').innerText = `Student ID: ${p.student_id}`;
+            document.getElementById('profile-meta').innerText =
+                `Module: ${p.module} (${p.presentation}) | Age: ${p.age_band} | Education: ${p.highest_education} | Gender: ${p.gender} | Actual outcome: ${p.final_result}`;
+
+            const badge = document.getElementById('profile-risk-badge');
+            badge.className = `risk-badge ${riskTierClass(p.risk_tier)}`;
+            badge.style.fontSize = '1rem'; badge.style.padding = '0.5rem 1rem';
+            badge.innerText = `${riskTierLabel(p.risk_tier)}: ${(p.risk_score * 100).toFixed(1)}% (LightGBM) · ${(p.rf_risk_score * 100).toFixed(1)}% (Random Forest)`;
+
+            upsertChart('chartStudentTrajectory', {
+                type: 'line',
+                data: { labels: p.weekly_trajectory.weeks.map(w => 'W' + w),
+                        datasets: [
+                            { label: `Student ${p.student_id} Clicks`, data: p.weekly_trajectory.student_clicks,
+                              borderColor: chartColors.red, borderWidth: 2, fill: false },
+                            { label: 'Cohort Avg Clicks', data: p.weekly_trajectory.cohort_avg_clicks,
+                              borderColor: '#94a3b8', borderDash: [5, 5], fill: false }
+                        ] },
+                options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                           plugins: { legend: { labels: { color: '#94a3b8' } } } }
+            });
+
+            const note = document.getElementById('no-assessments-note');
+            if (p.assessment_timeline.length === 0) {
+                note.style.display = 'block';
+                if (charts['chartStudentAssessments']) charts['chartStudentAssessments'].destroy();
+            } else {
+                note.style.display = 'none';
+                upsertChart('chartStudentAssessments', {
+                    type: 'bar',
+                    data: { labels: p.assessment_timeline.map(t => `${t.assessment_type} (W${t.week ?? '?'})`),
+                            datasets: [
+                                { label: 'Student Score', data: p.assessment_timeline.map(t => t.student_score),
+                                  backgroundColor: chartColors.red },
+                                { label: 'Cohort Median', data: p.assessment_timeline.map(t => t.cohort_median_score),
+                                  backgroundColor: 'rgba(148, 163, 184, 0.4)' }
+                            ] },
+                    options: { responsive: true, maintainAspectRatio: false, scales: axisOpts,
+                               plugins: { legend: { labels: { color: '#94a3b8' } } } }
+                });
+            }
+
+            document.getElementById('intervention-list').innerHTML = p.interventions.map((rec, i) => `
+                <div class="intervention-item">
+                    <input type="checkbox" id="rec${i}" ${rec.recommended ? 'checked' : ''}>
+                    <label for="rec${i}">${rec.text}</label>
+                </div>`).join('');
+
+            document.getElementById('shap-list').innerHTML = p.top_shap_factors.map(f => `
+                <div class="shap-row">
+                    <span>${f.feature}</span>
+                    <span class="${f.direction === 'increases risk' ? 'text-red' : 'text-green'}">${f.direction} (${f.impact.toFixed(3)})</span>
+                </div>`).join('') || '<p class="empty-note">No SHAP factors available.</p>';
+        }
+
+        // ---------------- Bootstrapping ----------------
+        async function loadAll() {
+            try {
+                const [cohort, engagement, predictions, featureImportance, index] = await Promise.all([
+                    fetch(DATA_BASE + 'cohort.json').then(r => r.json()),
+                    fetch(DATA_BASE + 'engagement.json').then(r => r.json()),
+                    fetch(DATA_BASE + 'predictions.json').then(r => r.json()),
+                    fetch(DATA_BASE + 'feature_importance.json').then(r => r.json()),
+                    fetch(DATA_BASE + 'students/index.json').then(r => r.json()),
+                ]);
+
+                cohortData = cohort;
+                engagementData = engagement;
+                predictionsData = predictions;
+                featureImportanceData = featureImportance;
+                studentIndex = index;
+
+                renderCohort(cohortData);   // page1 is active by default; other pages
+                populateStudentPicker();    // render lazily on first switchPage() visit
+
+                document.getElementById('model-switch').addEventListener('change', renderPredictions);
+                document.getElementById('risk-tier-filter').addEventListener('change', renderPredictions);
+                document.getElementById('feature-model-switch').addEventListener('change', renderFeatureImportance);
+                document.getElementById('demographic-switch').addEventListener('change', () => renderDemographics());
+
+                const status = document.getElementById('data-status');
+                status.innerHTML = '<div class="pulse-dot"></div> Static Snapshot Loaded';
+            } catch (err) {
+                const status = document.getElementById('data-status');
+                status.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Data load failed';
+                status.style.background = 'rgba(239, 68, 68, 0.15)';
+                status.style.color = 'var(--accent-red)';
+                status.style.borderColor = 'rgba(239, 68, 68, 0.3)';
+                console.error('Dashboard data failed to load. If you opened this file directly (file://), '
+                             + 'browsers block fetch() of local JSON — serve the dashboard/ folder over HTTP instead, '
+                             + 'e.g.: python -m http.server, run from the dashboard/ directory.', err);
+            }
+        }
+
+        loadAll();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "student_id": 601316,
+  "module": "BBB",
+  "presentation": "2014B",
+  "gender": "F",
+  "age_band": "35-55",
+  "highest_education": "Lower Than A Level",
+  "disability": "N",
+  "num_of_prev_attempts": 0,
+  "final_result": "Withdrawn",
+  "risk_score": 0.998,
+  "risk_tier": "high",
+  "rf_risk_score": 1.0,
+  "rf_risk_tier": "high",
+  "mc_predicted": "Withdrawn",
+  "engagement_level": "Very Low",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "student_clicks": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cohort_avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5
+    ]
+  },
+  "assessment_timeline": [],
+  "top_shap_factors": [
+    {
+      "feature": "Unregistered before day 30",
+      "impact": 2.9787540472647844,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Assessments submitted by day 30",
+      "impact": 0.7415351601432135,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Week 4 clicks",
+      "impact": 0.34656329288268256,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Week 3 clicks",
+      "impact": 0.3005162684991181,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Clicks in the last 7 days",
+      "impact": 0.25536721960367675,
+      "direction": "increases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "text": "Schedule 1-on-1 academic counseling to address low VLE engagement.",
+      "recommended": true
+    },
+    {
+      "text": "Assign to a peer study group for the next assessment.",
+      "recommended": true
+    }
+  ]
+}

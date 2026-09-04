@@ -1,0 +1,113 @@
+{
+  "student_id": 578427,
+  "module": "DDD",
+  "presentation": "2013J",
+  "gender": "F",
+  "age_band": "0-35",
+  "highest_education": "Lower Than A Level",
+  "disability": "N",
+  "num_of_prev_attempts": 0,
+  "final_result": "Withdrawn",
+  "risk_score": 0.861,
+  "risk_tier": "high",
+  "rf_risk_score": 0.827,
+  "rf_risk_tier": "high",
+  "mc_predicted": "Fail",
+  "engagement_level": "Low",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "student_clicks": [
+      18.0,
+      42.0,
+      0.0,
+      71.0,
+      13.0,
+      3.0,
+      0.0,
+      23.0
+    ],
+    "cohort_avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 4,
+      "student_score": 47.0,
+      "cohort_median_score": 76.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 13,
+      "student_score": 24.0,
+      "cohort_median_score": 82.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 18,
+      "student_score": 40.0,
+      "cohort_median_score": 71.0,
+      "is_late": false
+    }
+  ],
+  "top_shap_factors": [
+    {
+      "feature": "Mean assessment score so far",
+      "impact": 0.4913286142607777,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Lowest assessment score so far",
+      "impact": 0.4542521935066524,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Module: DDD",
+      "impact": 0.3908741542323926,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Assessments submitted by day 30",
+      "impact": -0.36942590363449096,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Prior education: Lower Than A Level",
+      "impact": 0.36880846031573267,
+      "direction": "increases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "text": "Schedule 1-on-1 academic counseling to address low VLE engagement.",
+      "recommended": true
+    },
+    {
+      "text": "Review TMA feedback: student scored 24% vs cohort median 82%.",
+      "recommended": true
+    },
+    {
+      "text": "Assign to a peer study group for the next assessment.",
+      "recommended": true
+    }
+  ]
+}

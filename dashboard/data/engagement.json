@@ -1,0 +1,174 @@
+{
+  "weekly_trend": {
+    "labels": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8",
+      "W9",
+      "W10",
+      "W11",
+      "W12"
+    ],
+    "avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5,
+      28.5,
+      32.6,
+      19.8,
+      39.9
+    ]
+  },
+  "vle_resource_share": {
+    "labels": [
+      "forumng",
+      "oucontent",
+      "quiz",
+      "homepage",
+      "resource",
+      "subpage",
+      "url"
+    ],
+    "percentages": [
+      24.8,
+      25.6,
+      14.5,
+      19.9,
+      3.3,
+      10.1,
+      1.8
+    ]
+  },
+  "disengagement_alerts": [
+    {
+      "student_id": 292923,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 405961,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 2318055,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 2324976,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 2365101,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 260355,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 323805,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 328734,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 488382,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 567922,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 623710,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 1469279,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 2365101,
+      "module": "AAA",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 34694,
+      "module": "BBB",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    },
+    {
+      "student_id": 72070,
+      "module": "BBB",
+      "zero_weeks": 12,
+      "last_active_week": 0,
+      "quintile": "Q1 (Lowest 20%)",
+      "status": "Critical Drop-off"
+    }
+  ]
+}

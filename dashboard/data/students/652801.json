@@ -1,0 +1,113 @@
+{
+  "student_id": 652801,
+  "module": "FFF",
+  "presentation": "2014J",
+  "gender": "F",
+  "age_band": "35-55",
+  "highest_education": "Lower Than A Level",
+  "disability": "Y",
+  "num_of_prev_attempts": 0,
+  "final_result": "Withdrawn",
+  "risk_score": 0.725,
+  "risk_tier": "high",
+  "rf_risk_score": 0.486,
+  "rf_risk_tier": "med",
+  "mc_predicted": "Pass",
+  "engagement_level": "High",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "student_clicks": [
+      48.0,
+      82.0,
+      199.0,
+      267.0,
+      180.0,
+      66.0,
+      24.0,
+      73.0
+    ],
+    "cohort_avg_clicks": [
+      61.8,
+      55.2,
+      70.8,
+      51.0,
+      46.2,
+      37.7,
+      41.4,
+      39.5
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 4,
+      "student_score": 78.0,
+      "cohort_median_score": 80.0,
+      "is_late": true
+    },
+    {
+      "assessment_type": "TMA",
+      "week": 8,
+      "student_score": 84.0,
+      "cohort_median_score": 82.0,
+      "is_late": false
+    },
+    {
+      "assessment_type": "CMA",
+      "week": 35,
+      "student_score": 70.0,
+      "cohort_median_score": 87.0,
+      "is_late": false
+    }
+  ],
+  "top_shap_factors": [
+    {
+      "feature": "Average days submitted before deadline",
+      "impact": 0.7056113404776861,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Module: FFF",
+      "impact": 0.5753688338914575,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Unregistered before day 30",
+      "impact": -0.5684920083886061,
+      "direction": "decreases risk"
+    },
+    {
+      "feature": "Prior education: Lower Than A Level",
+      "impact": 0.2911629142163186,
+      "direction": "increases risk"
+    },
+    {
+      "feature": "Assessments submitted by day 30",
+      "impact": -0.2692621517235123,
+      "direction": "decreases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "text": "Review CMA feedback: student scored 70% vs cohort median 87%.",
+      "recommended": true
+    },
+    {
+      "text": "Follow up on late assessment submissions before the next deadline.",
+      "recommended": true
+    },
+    {
+      "text": "Assign to a peer study group for the next assessment.",
+      "recommended": true
+    }
+  ]
+}
