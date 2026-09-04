@@ -12,3 +12,18 @@ OULAD/e-learning.code-workspace
 # Temporary / OS files
 *.tmp
 *.log
+
+# Academic Dissertation Chapters, Literature & Write-Up (Preserve Locally, Exclude from Remote)
+*.docx
+*.doc
+MSc_Project_*
+reports/
+reports/chapter4_tables/
+scripts/dissertation_generator/
+scripts/generate_chapter4_tables.py
+scripts/discover_literature.py
+scripts/fetch_missed_literature.py
+scripts/generate_literature_documentation.py
+literature/
+literature
+Source Documents/
