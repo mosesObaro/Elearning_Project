@@ -18,6 +18,19 @@ class CORSRequestHandler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
         super().end_headers()
 
+    def translate_path(self, path):
+        # Gracefully remap legacy /backend/data/ requests to /data/
+        if path.startswith('/backend/data/'):
+            path = path.replace('/backend/data/', '/data/', 1)
+        return super().translate_path(path)
+
+    def do_GET(self):
+        if self.path == '/favicon.ico':
+            self.send_response(204)
+            self.end_headers()
+            return
+        super().do_GET()
+
 def main():
     dashboard_dir = os.path.dirname(os.path.abspath(__file__))
     os.chdir(dashboard_dir)
@@ -40,8 +53,7 @@ def main():
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print('
-Dashboard server stopped.')
+        print('Dashboard server stopped.')
         httpd.server_close()
 
 if __name__ == '__main__':

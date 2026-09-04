@@ -736,7 +736,8 @@
 
     <!-- Dashboard data-loading + rendering logic -->
     <script>
-        const DATA_BASE = '../backend/data/';
+        // Data directory path (supports both ../data/ and legacy ../backend/data/)
+        const DATA_BASE = '../data/';
 
         const pageTitles = {
             'page1': { title: 'Course Overview', desc: 'Descriptive Analytics & Cohort Performance Metrics' },
