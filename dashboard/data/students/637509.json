@@ -1,0 +1,132 @@
+{
+  "student_id": 637509,
+  "module": "FFF",
+  "presentation": "2014J",
+  "split": "held_out_test",
+  "horizon_days": 30,
+  "gender": "F",
+  "age_band": "0-35",
+  "highest_education": "Lower Than A Level",
+  "disability": "N",
+  "num_of_prev_attempts": 0,
+  "final_result": "Fail",
+  "final_result_4class": "Fail",
+  "final_result_3class": "Fail",
+  "final_result_2class": "At-Risk (Fail + Withdrawn)",
+  "predicted_3class": "Fail",
+  "predicted_2class": "At-Risk (Fail + Withdrawn)",
+  "risk_score": 0.524,
+  "risk_tier": "med",
+  "alert_flag": true,
+  "rf_risk_score": 0.73,
+  "rf_risk_tier": "high",
+  "mc_predicted": "Fail",
+  "engagement_level": "Moderate",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "student_clicks": [
+      18.0,
+      29.0,
+      150.0,
+      51.0
+    ],
+    "cohort_avg_clicks": [
+      61.9,
+      54.4,
+      68.9,
+      65.4
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 4,
+      "due_day": 24,
+      "student_score": 58.0,
+      "cohort_median_score": 80.0,
+      "is_late": false
+    }
+  ],
+  "shap_base_value": 0.2279,
+  "top_shap_factors": [
+    {
+      "raw_feature": "imd_band_None",
+      "feature": "Deprivation band (IMD): None",
+      "impact": -0.5423,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "asmt_n_submitted",
+      "feature": "Assessments submitted by day 30",
+      "impact": -0.3861,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "highest_education_Lower Than A Level",
+      "feature": "Prior education: Lower Than A Level",
+      "impact": 0.3536,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "code_module_FFF",
+      "feature": "Module: FFF",
+      "impact": 0.3174,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "asmt_mean_score",
+      "feature": "Mean assessment score (day 0-30)",
+      "impact": 0.2321,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "vle_active_days_last7",
+      "feature": "Active days in the last 7 days",
+      "impact": 0.2088,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "asmt_min_score",
+      "feature": "Lowest assessment score (day 0-30)",
+      "impact": 0.163,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "studied_credits",
+      "feature": "Credits studied this presentation",
+      "impact": 0.146,
+      "direction": "increases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "trigger_feature": "Prior education: Lower Than A Level",
+      "shap_impact": 0.3536,
+      "text": "Conduct pastoral & credit-load advising review with targeted foundational bridge resources.",
+      "channel": "Academic Advisor Consultation",
+      "urgency": "Within 7 Days",
+      "recommended": true
+    },
+    {
+      "trigger_feature": "Mean assessment score (day 0-30)",
+      "shap_impact": 0.2321,
+      "text": "Refer to Departmental Academic Skills / Tutoring Clinic and schedule 1-on-1 formative feedback review (Day-30 mean: 58.0%).",
+      "channel": "Email + Tutor Referral",
+      "urgency": "Within 7 Days",
+      "recommended": true
+    },
+    {
+      "trigger_feature": "Active days in the last 7 days",
+      "shap_impact": 0.2088,
+      "text": "Initiate LMS re-engagement check-in and digital accessibility audit to address below-cohort portal activity (0.56x cohort mean).",
+      "channel": "LMS Notification",
+      "urgency": "Within 5 Days",
+      "recommended": true
+    }
+  ]
+}

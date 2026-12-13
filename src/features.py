@@ -26,17 +26,17 @@ LAST_N_DAYS = 7          # "recent" window ending at the cutoff
 
 
 def _week_bins(cutoff_day: int) -> list[tuple[int, int]]:
-    """Consecutive 7-day course-week windows spanning [0, cutoff_day).
+    """Consecutive 7-day course-week windows spanning [0, cutoff_day].
 
-    The final window absorbs any remainder, so cutoff_day=30 -> 4 weeks
-    [(0,6),(7,13),(14,20),(21,29)] and cutoff_day=90 -> 12 weeks. This keeps
-    the horizon a single parameter driving the whole pipeline.
+    The final window absorbs any remainder and is inclusive of `cutoff_day`, so
+    cutoff_day=30 -> 4 weeks [(0,6),(7,13),(14,20),(21,30)] and cutoff_day=90 -> 12 weeks.
+    This guarantees vle_prestart_clicks + sum(vle_clicks_week*) == vle_total_clicks.
     """
     n_weeks = max(1, cutoff_day // 7)
     bins = []
     for i in range(n_weeks):
         lo = 7 * i
-        hi = 7 * (i + 1) - 1 if i < n_weeks - 1 else cutoff_day - 1
+        hi = 7 * (i + 1) - 1 if i < n_weeks - 1 else cutoff_day
         bins.append((lo, hi))
     return bins
 
@@ -166,9 +166,10 @@ def build_assessment_features(data_dir: str,
 def build_registration_features(data_dir: str,
                                 cutoff_day: int = CUTOFF_DAY) -> pd.DataFrame:
     reg = _read_csv(data_dir, "studentRegistration.csv")
-    # how early the student registered (negative = before course start)
-    reg["reg_date"] = reg["date_registration"]
-    reg["registered_late"] = (reg["date_registration"] > 0).astype("int8")
+    # Strict temporal cutoff: registration timestamps after cutoff_day are not observable yet
+    obs_reg = reg["date_registration"].where(reg["date_registration"] <= cutoff_day, np.nan)
+    reg["reg_date"] = obs_reg
+    reg["registered_late"] = ((obs_reg > 0) & obs_reg.notna()).astype("int8")
     # Note: unregistered_by_cutoff removed to eliminate administrative withdrawal leakage (Implementation Review §2.3)
     cols = ["code_module", "code_presentation", "id_student",
             "reg_date", "registered_late"]
