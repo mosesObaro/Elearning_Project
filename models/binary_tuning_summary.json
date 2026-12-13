@@ -1,0 +1,51 @@
+{
+  "best_params": {
+    "colsample_bytree": 0.8830728248161238,
+    "learning_rate": 0.051296338961902437,
+    "max_depth": 8,
+    "min_child_samples": 110,
+    "n_estimators": 184,
+    "num_leaves": 15,
+    "reg_alpha": 0.026087653866092905,
+    "reg_lambda": 3.929469242189592,
+    "subsample": 0.9471198384931294
+  },
+  "cv_best_pr_auc": 0.8816,
+  "calibration_method": "sigmoid",
+  "oof_brier_uncalibrated": 0.15655,
+  "oof_brier_calibrated": 0.1709,
+  "test_brier_uncalibrated": 0.17203,
+  "test_brier_calibrated": 0.17757,
+  "thresholds": {
+    "precision70_threshold": 0.3897,
+    "cv_precision_at_p70": 0.7,
+    "cv_recall_at_p70": 0.849,
+    "f2_balanced_threshold": 0.375,
+    "cv_f2_balanced": 0.8235,
+    "f2_unconstrained_threshold": 0.265,
+    "cv_f2_unconstrained": 0.8571
+  },
+  "operating_threshold": 0.3897,
+  "holdout_2014J": {
+    "ROC_AUC": 0.8186,
+    "PR_AUC": 0.852,
+    "at_050": {
+      "Accuracy": 0.7432,
+      "Precision": 0.7878,
+      "Recall": 0.6865,
+      "F1": 0.7337,
+      "Macro_F1": 0.7428,
+      "Weighted_F1": 0.7426
+    },
+    "at_operating_threshold": {
+      "threshold": 0.3897,
+      "Accuracy": 0.6964,
+      "Precision": 0.6586,
+      "Recall": 0.8532,
+      "F1": 0.7434,
+      "Macro_F1": 0.6859,
+      "Weighted_F1": 0.6877,
+      "F2": 0.8056
+    }
+  }
+}

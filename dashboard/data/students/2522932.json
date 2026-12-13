@@ -1,0 +1,115 @@
+{
+  "student_id": 2522932,
+  "module": "CCC",
+  "presentation": "2014J",
+  "split": "held_out_test",
+  "horizon_days": 30,
+  "gender": "F",
+  "age_band": "0-35",
+  "highest_education": "HE Qualification",
+  "disability": "N",
+  "num_of_prev_attempts": 1,
+  "final_result": "Fail",
+  "final_result_4class": "Fail",
+  "final_result_3class": "Fail",
+  "final_result_2class": "At-Risk (Fail + Withdrawn)",
+  "predicted_3class": "Pass (incl. Distinction)",
+  "predicted_2class": "At-Risk (Fail + Withdrawn)",
+  "risk_score": 0.621,
+  "risk_tier": "med",
+  "alert_flag": true,
+  "rf_risk_score": 0.664,
+  "rf_risk_tier": "med",
+  "mc_predicted": "Pass",
+  "engagement_level": "Moderate",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "student_clicks": [
+      33.0,
+      104.0,
+      18.0,
+      44.0
+    ],
+    "cohort_avg_clicks": [
+      61.9,
+      54.4,
+      68.9,
+      65.4
+    ]
+  },
+  "assessment_timeline": [],
+  "shap_base_value": 0.2279,
+  "top_shap_factors": [
+    {
+      "raw_feature": "asmt_n_submitted",
+      "feature": "Assessments submitted by day 30",
+      "impact": 0.5275,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "code_module_CCC",
+      "feature": "Module: CCC",
+      "impact": 0.3275,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "vle_clicks_week4",
+      "feature": "Week 4 clicks",
+      "impact": -0.2766,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "num_of_prev_attempts",
+      "feature": "Number of previous attempts",
+      "impact": 0.1744,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "studied_credits",
+      "feature": "Credits studied this presentation",
+      "impact": 0.1608,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "code_module_DDD",
+      "feature": "Module: DDD",
+      "impact": -0.1499,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "code_module_FFF",
+      "feature": "Module: FFF",
+      "impact": -0.1451,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "highest_education_Lower Than A Level",
+      "feature": "Prior education: Lower Than A Level",
+      "impact": -0.1318,
+      "direction": "decreases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "trigger_feature": "Assessments submitted by day 30",
+      "shap_impact": 0.5275,
+      "text": "Immediate advisor outreach regarding missing Day-30 coursework (0 assessment(s) submitted); conduct withdrawal/welfare check and extension review.",
+      "channel": "Email + Advisor Check-In",
+      "urgency": "3-5 Days",
+      "recommended": true
+    },
+    {
+      "trigger_feature": "Number of previous attempts",
+      "shap_impact": 0.1744,
+      "text": "Conduct pastoral & credit-load advising review with targeted foundational bridge resources.",
+      "channel": "Academic Advisor Consultation",
+      "urgency": "Within 7 Days",
+      "recommended": true
+    }
+  ]
+}

@@ -83,15 +83,21 @@ def build_pipeline(model, numeric, categorical, scale: bool = False,
     return ImbPipeline(steps)
 
 
-def evaluate_cv(pipe, X, y, cv: int = 5, is_multiclass: bool = False):
-    """5-fold Stratified Cross-Validation computing mean ± SD for Chapter 4 Table 4.4."""
-    from sklearn.model_selection import StratifiedKFold
-    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+def evaluate_cv(pipe, X, y, cv: int = 5, is_multiclass: bool = False, groups=None):
+    """5-fold Stratified (or StratifiedGroup) Cross-Validation computing mean ± SD."""
+    from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
+    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, average_precision_score
 
-    skf = StratifiedKFold(n_splits=cv, shuffle=True, random_state=RANDOM_STATE)
-    accs, precs, recs, f1s, aucs = [], [], [], [], []
+    if groups is not None:
+        splitter = StratifiedGroupKFold(n_splits=cv)
+        splits = splitter.split(X, y, groups)
+    else:
+        splitter = StratifiedKFold(n_splits=cv, shuffle=True, random_state=RANDOM_STATE)
+        splits = splitter.split(X, y)
 
-    for train_idx, val_idx in skf.split(X, y):
+    accs, precs, recs, f1s, wf1s, aucs, pr_aucs = [], [], [], [], [], [], []
+
+    for train_idx, val_idx in splits:
         X_tr, X_val = X.iloc[train_idx], X.iloc[val_idx]
         y_tr, y_val = y.iloc[train_idx], y.iloc[val_idx]
 
@@ -104,6 +110,7 @@ def evaluate_cv(pipe, X, y, cv: int = 5, is_multiclass: bool = False):
         precs.append(precision_score(y_val, preds, average=avg_mode, zero_division=0))
         recs.append(recall_score(y_val, preds, average=avg_mode, zero_division=0))
         f1s.append(f1_score(y_val, preds, average=avg_mode, zero_division=0))
+        wf1s.append(f1_score(y_val, preds, average="weighted", zero_division=0))
 
         if is_multiclass:
             try:
@@ -112,20 +119,33 @@ def evaluate_cv(pipe, X, y, cv: int = 5, is_multiclass: bool = False):
                 aucs.append(np.nan)
         else:
             aucs.append(roc_auc_score(y_val, probs[:, 1]))
+            pr_aucs.append(average_precision_score(y_val, probs[:, 1]))
 
-    return {
+    out = {
         "Accuracy": f"{np.mean(accs):.3f} ± {np.std(accs):.3f}",
         "Precision": f"{np.mean(precs):.3f} ± {np.std(precs):.3f}",
         "Recall": f"{np.mean(recs):.3f} ± {np.std(recs):.3f}",
         "F1": f"{np.mean(f1s):.3f} ± {np.std(f1s):.3f}",
+        "Weighted F1": f"{np.mean(wf1s):.3f} ± {np.std(wf1s):.3f}",
         "ROC-AUC": f"{np.nanmean(aucs):.3f} ± {np.nanstd(aucs):.3f}",
-        "acc_mean": np.mean(accs), "f1_mean": np.mean(f1s), "auc_mean": np.nanmean(aucs)
+        "acc_mean": float(np.mean(accs)),
+        "f1_mean": float(np.mean(f1s)),
+        "wf1_mean": float(np.mean(wf1s)),
+        "auc_mean": float(np.nanmean(aucs)),
+        "fold_f1s": [float(v) for v in f1s],
+        "fold_aucs": [float(v) for v in aucs],
     }
+    if not is_multiclass:
+        out["PR-AUC"] = f"{np.mean(pr_aucs):.3f} ± {np.std(pr_aucs):.3f}"
+        out["pr_auc_mean"] = float(np.mean(pr_aucs))
+    return out
 
 
 def evaluate_holdout(pipe, X_tr, y_tr, X_te, y_te, is_multiclass: bool = False, target_names: list = None):
     """Evaluate pipeline on held-out test cohort (2014J) for Chapter 4 Tables 4.2 & 4.5."""
-    from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, confusion_matrix, classification_report
+    from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+                                 roc_auc_score, average_precision_score, confusion_matrix,
+                                 classification_report)
 
     pipe.fit(X_tr, y_tr)
     preds = pipe.predict(X_te)
@@ -136,14 +156,17 @@ def evaluate_holdout(pipe, X_tr, y_tr, X_te, y_te, is_multiclass: bool = False, 
     prec = precision_score(y_te, preds, average=avg_mode, zero_division=0)
     rec = recall_score(y_te, preds, average=avg_mode, zero_division=0)
     f1 = f1_score(y_te, preds, average=avg_mode, zero_division=0)
+    wf1 = f1_score(y_te, preds, average="weighted", zero_division=0)
 
     if is_multiclass:
         try:
             auc = roc_auc_score(y_te, probs, multi_class="ovr", average="macro")
         except Exception:
             auc = np.nan
+        pr_auc = np.nan
     else:
         auc = roc_auc_score(y_te, probs[:, 1])
+        pr_auc = average_precision_score(y_te, probs[:, 1])
 
     cm = confusion_matrix(y_te, preds)
     if target_names is not None:
@@ -151,16 +174,41 @@ def evaluate_holdout(pipe, X_tr, y_tr, X_te, y_te, is_multiclass: bool = False, 
     else:
         report = classification_report(y_te, preds, output_dict=True, zero_division=0)
 
-    return {
+    out = {
         "Accuracy": round(acc, 3),
         "Precision": round(prec, 3),
         "Recall": round(rec, 3),
         "F1": round(f1, 3),
+        "Weighted F1": round(wf1, 3),
         "ROC-AUC": round(auc, 3),
         "confusion_matrix": cm,
         "classification_report": report,
         "preds": preds,
         "probs": probs
+    }
+    if not is_multiclass:
+        out["PR-AUC"] = round(pr_auc, 3)
+    return out
+
+
+def audit_student_overlap(df: pd.DataFrame, test_pres=TEST_PRESENTATIONS) -> dict:
+    """Quantify student-level overlap between historical training presentations and held-out test cohort."""
+    test_mask = df["code_presentation"].isin(test_pres)
+    train_ids = set(df.loc[~test_mask, "id_student"])
+    test_df = df.loc[test_mask].reset_index(drop=True)
+    test_ids = set(test_df["id_student"])
+    overlap_ids = train_ids & test_ids
+    returning_mask = test_df["id_student"].isin(overlap_ids).to_numpy()
+    return {
+        "train_rows": int((~test_mask).sum()),
+        "test_rows": int(test_mask.sum()),
+        "train_unique_students": len(train_ids),
+        "test_unique_students": len(test_ids),
+        "overlapping_students": len(overlap_ids),
+        "overlapping_student_pct": round(len(overlap_ids) / max(1, len(test_ids)) * 100, 2),
+        "returning_test_rows": int(returning_mask.sum()),
+        "unseen_test_rows": int((~returning_mask).sum()),
+        "returning_mask": returning_mask,
     }
 
 

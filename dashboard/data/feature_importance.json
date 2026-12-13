@@ -1,92 +1,97 @@
 {
+  "eval_cohort": "2014J",
   "binary": {
-    "model_name": "LightGBM (tuned, binary at-risk)",
-    "metric": "Mean |SHAP value|",
+    "model_name": "LightGBM (tuned + sigmoid, binary at-risk)",
+    "metric": "Mean |SHAP value| (log-odds)",
     "labels": [
       "Assessments submitted by day 30",
-      "vle_clicks_rel_cohort",
-      "Mean assessment score so far",
-      "Clicks in the last 7 days",
+      "Relative VLE clicks vs cohort mean",
       "Week 4 clicks",
+      "Mean assessment score (day 0-30)",
       "Prior education: Lower Than A Level",
-      "Lowest assessment score so far",
-      "Module: GGG",
-      "Module: DDD",
-      "Module: FFF",
+      "Lowest assessment score (day 0-30)",
       "Average days submitted before deadline",
-      "Week 3 clicks",
-      "Distinct active days on VLE: last7",
+      "Active days in the last 7 days",
+      "Module: GGG",
+      "Module: FFF",
+      "Module: DDD",
       "Week 2 clicks",
+      "Clicks in the last 7 days",
+      "Week 3 clicks",
       "Credits studied this presentation"
     ],
     "values": [
-      0.4538338208658664,
-      0.40242275270647837,
-      0.24561221853706477,
-      0.22439058006986076,
-      0.2157644492833928,
-      0.2069305105587405,
-      0.19296872789392264,
-      0.17419515185447454,
-      0.14392808033322607,
-      0.13950250630723127,
-      0.13831418969549225,
-      0.12111855167344292,
-      0.12080105953684563,
-      0.10161655960287608,
-      0.0656905466525783
+      0.4537,
+      0.35096,
+      0.29829,
+      0.26191,
+      0.19926,
+      0.1962,
+      0.17445,
+      0.17389,
+      0.16861,
+      0.14636,
+      0.13907,
+      0.12838,
+      0.11155,
+      0.11016,
+      0.06805
     ]
   },
   "multiclass": {
-    "model_name": "Random Forest (4-class outcome)",
-    "metric": "Mean decrease in impurity",
+    "model_name": "Random Forest (3-class outcome, SMOTE)",
+    "metric": "Mean |SHAP value| (3-class probability)",
     "labels": [
-      "vle_clicks_rel_cohort",
-      "Mean assessment score so far",
-      "Distinct active days on VLE: last7",
-      "Lowest assessment score so far",
-      "Week 4 clicks",
+      "Relative VLE clicks vs cohort mean",
       "Prior education: Lower Than A Level",
-      "Distinct active days on VLE",
-      "Total VLE clicks (day 0-30)",
-      "Distinct VLE activity types used",
-      "Distinct VLE resources visited",
       "Assessments submitted by day 30",
+      "Week 4 clicks",
+      "Mean assessment score (day 0-30)",
+      "Active days in the last 7 days",
+      "Lowest assessment score (day 0-30)",
+      "Distinct active days on VLE",
       "Module: GGG",
       "Clicks in the last 7 days",
+      "Average days submitted before deadline",
+      "Total VLE clicks (day 0-30)",
+      "Distinct VLE activity types used",
       "Prior education: A Level or Equivalent",
-      "Homepage clicks"
+      "Credits studied this presentation"
     ],
     "values": [
-      0.06082286074801483,
-      0.0475776530123907,
-      0.04413593545310823,
-      0.04202686894311321,
-      0.03648358452114364,
-      0.036397577021966866,
-      0.03629716196487686,
-      0.031784086755868746,
-      0.030825954820706093,
-      0.029551862748351206,
-      0.028382839625259938,
-      0.026966856403463232,
-      0.026329642810529547,
-      0.02582432922551568,
-      0.02537884059944413
+      0.02426,
+      0.02349,
+      0.02283,
+      0.02143,
+      0.02141,
+      0.02053,
+      0.0202,
+      0.01268,
+      0.01211,
+      0.01026,
+      0.00878,
+      0.00868,
+      0.00858,
+      0.00843,
+      0.00822
     ]
   },
   "interpretation_cards": [
     {
-      "title": "Initial VLE Interaction Volume",
-      "text": "Students with low click counts in the first weeks of the module carry a substantially higher baseline probability of withdrawal or failure."
+      "title": "Relative & Recent VLE Engagement",
+      "text": "Students whose click volume lags behind their module cohort mean or drops during Week 4 carry a substantially higher probability of failure or withdrawal."
     },
     {
-      "title": "Assignment Submission Timeliness",
-      "text": "Submitting the first continuous assessment (TMA1) late or missing it entirely is one of the strongest single predictors of a poor outcome."
+      "title": "Early Assessment Submission Timeliness",
+      "text": "Missing or submitting the first continuous assessments (TMA/CMA due by Day 30) late is one of the strongest early behavioral signals of disengagement."
     },
     {
-      "title": "Early Assessment Performance",
-      "text": "Low scores on the earliest assessments are a direct signal that a student is struggling with the material, independent of engagement."
+      "title": "Early Assessment Mastery",
+      "text": "Low early coursework scores directly diagnose academic comprehension struggle independent of portal login frequency."
+    },
+    {
+      "title": "Study Regularity & Peer Interaction",
+      "text": "Consistent active study days and discussion forum participation reflect stronger academic and social integration."
     }
   ]
 }

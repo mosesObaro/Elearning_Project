@@ -1,0 +1,124 @@
+{
+  "student_id": 513272,
+  "module": "FFF",
+  "presentation": "2014J",
+  "split": "held_out_test",
+  "horizon_days": 30,
+  "gender": "F",
+  "age_band": "0-35",
+  "highest_education": "Lower Than A Level",
+  "disability": "N",
+  "num_of_prev_attempts": 1,
+  "final_result": "Fail",
+  "final_result_4class": "Fail",
+  "final_result_3class": "Fail",
+  "final_result_2class": "At-Risk (Fail + Withdrawn)",
+  "predicted_3class": "Fail",
+  "predicted_2class": "At-Risk (Fail + Withdrawn)",
+  "risk_score": 0.545,
+  "risk_tier": "med",
+  "alert_flag": true,
+  "rf_risk_score": 0.728,
+  "rf_risk_tier": "high",
+  "mc_predicted": "Fail",
+  "engagement_level": "Low",
+  "weekly_trajectory": {
+    "weeks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "student_clicks": [
+      0.0,
+      0.0,
+      33.0,
+      52.0
+    ],
+    "cohort_avg_clicks": [
+      61.9,
+      54.4,
+      68.9,
+      65.4
+    ]
+  },
+  "assessment_timeline": [
+    {
+      "assessment_type": "TMA",
+      "week": 4,
+      "due_day": 24,
+      "student_score": 76.0,
+      "cohort_median_score": 80.0,
+      "is_late": false
+    }
+  ],
+  "shap_base_value": 0.2279,
+  "top_shap_factors": [
+    {
+      "raw_feature": "asmt_n_submitted",
+      "feature": "Assessments submitted by day 30",
+      "impact": -0.6046,
+      "direction": "decreases risk"
+    },
+    {
+      "raw_feature": "vle_clicks_rel_cohort",
+      "feature": "Relative VLE clicks vs cohort mean",
+      "impact": 0.4682,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "code_module_FFF",
+      "feature": "Module: FFF",
+      "impact": 0.294,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "highest_education_Lower Than A Level",
+      "feature": "Prior education: Lower Than A Level",
+      "impact": 0.2501,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "num_of_prev_attempts",
+      "feature": "Number of previous attempts",
+      "impact": 0.1832,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "vle_clicks_week2",
+      "feature": "Week 2 clicks",
+      "impact": 0.1632,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "vle_active_days_last7",
+      "feature": "Active days in the last 7 days",
+      "impact": 0.1594,
+      "direction": "increases risk"
+    },
+    {
+      "raw_feature": "asmt_min_score",
+      "feature": "Lowest assessment score (day 0-30)",
+      "impact": -0.1436,
+      "direction": "decreases risk"
+    }
+  ],
+  "interventions": [
+    {
+      "trigger_feature": "Relative VLE clicks vs cohort mean",
+      "shap_impact": 0.4682,
+      "text": "Initiate LMS re-engagement check-in and digital accessibility audit to address below-cohort portal activity (0.19x cohort mean).",
+      "channel": "LMS Notification",
+      "urgency": "Within 5 Days",
+      "recommended": true
+    },
+    {
+      "trigger_feature": "Prior education: Lower Than A Level",
+      "shap_impact": 0.2501,
+      "text": "Conduct pastoral & credit-load advising review with targeted foundational bridge resources.",
+      "channel": "Academic Advisor Consultation",
+      "urgency": "Within 7 Days",
+      "recommended": true
+    }
+  ]
+}
